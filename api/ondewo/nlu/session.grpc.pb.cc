@@ -76,6 +76,8 @@ static const char* Sessions_method_names[] = {
   "/ondewo.nlu.Sessions/DeleteAudioFiles",
   "/ondewo.nlu.Sessions/GetAudioFileOfSession",
   "/ondewo.nlu.Sessions/ListAudioFiles",
+  "/ondewo.nlu.Sessions/ListLlmAgentTeamRuns",
+  "/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot",
 };
 
 std::unique_ptr< Sessions::Stub> Sessions::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
@@ -138,6 +140,8 @@ Sessions::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, 
   , rpcmethod_DeleteAudioFiles_(Sessions_method_names[50], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetAudioFileOfSession_(Sessions_method_names[51], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_ListAudioFiles_(Sessions_method_names[52], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_ListLlmAgentTeamRuns_(Sessions_method_names[53], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetLlmAgentTeamConfigSnapshot_(Sessions_method_names[54], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status Sessions::Stub::DetectIntent(::grpc::ClientContext* context, const ::ondewo::nlu::DetectIntentRequest& request, ::ondewo::nlu::DetectIntentResponse* response) {
@@ -1352,6 +1356,52 @@ void Sessions::Stub::async::ListAudioFiles(::grpc::ClientContext* context, const
   return result;
 }
 
+::grpc::Status Sessions::Stub::ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_ListLlmAgentTeamRuns_, context, request, response);
+}
+
+void Sessions::Stub::async::ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListLlmAgentTeamRuns_, context, request, response, std::move(f));
+}
+
+void Sessions::Stub::async::ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_ListLlmAgentTeamRuns_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* Sessions::Stub::PrepareAsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::ondewo::nlu::ListLlmAgentTeamRunsResponse, ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_ListLlmAgentTeamRuns_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* Sessions::Stub::AsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncListLlmAgentTeamRunsRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status Sessions::Stub::GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetLlmAgentTeamConfigSnapshot_, context, request, response);
+}
+
+void Sessions::Stub::async::GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetLlmAgentTeamConfigSnapshot_, context, request, response, std::move(f));
+}
+
+void Sessions::Stub::async::GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetLlmAgentTeamConfigSnapshot_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* Sessions::Stub::PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::ondewo::nlu::LlmAgentTeamConfigSnapshot, ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_GetLlmAgentTeamConfigSnapshot_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* Sessions::Stub::AsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
 Sessions::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       Sessions_method_names[0],
@@ -1883,6 +1933,26 @@ Sessions::Service::Service() {
              ::ondewo::nlu::ListAudioFilesResponse* resp) {
                return service->ListAudioFiles(ctx, req, resp);
              }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      Sessions_method_names[53],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< Sessions::Service, ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](Sessions::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* req,
+             ::ondewo::nlu::ListLlmAgentTeamRunsResponse* resp) {
+               return service->ListLlmAgentTeamRuns(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      Sessions_method_names[54],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< Sessions::Service, ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](Sessions::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* req,
+             ::ondewo::nlu::LlmAgentTeamConfigSnapshot* resp) {
+               return service->GetLlmAgentTeamConfigSnapshot(ctx, req, resp);
+             }, this)));
 }
 
 Sessions::Service::~Service() {
@@ -2252,6 +2322,20 @@ Sessions::Service::~Service() {
 }
 
 ::grpc::Status Sessions::Service::ListAudioFiles(::grpc::ServerContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status Sessions::Service::ListLlmAgentTeamRuns(::grpc::ServerContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status Sessions::Service::GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response) {
   (void) context;
   (void) request;
   (void) response;

@@ -539,6 +539,26 @@ class Sessions final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListAudioFilesResponse>> PrepareAsyncListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListAudioFilesResponse>>(PrepareAsyncListAudioFilesRaw(context, request, cq));
     }
+    // LLM agent team runs
+    //
+    // Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+    // LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+    virtual ::grpc::Status ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>> AsyncListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>>(AsyncListLlmAgentTeamRunsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>> PrepareAsyncListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>>(PrepareAsyncListLlmAgentTeamRunsRaw(context, request, cq));
+    }
+    // Returns the LLM agent team configuration a run was executed with, by the run's
+    // llm_agent_team_run_config_hash.
+    virtual ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>> AsyncGetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>>(AsyncGetLlmAgentTeamConfigSnapshotRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>> PrepareAsyncGetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>>(PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(context, request, cq));
+    }
     class async_interface {
      public:
       virtual ~async_interface() {}
@@ -747,6 +767,16 @@ class Sessions final {
       // Retrieves a single audio file that combines all audio files associated with the specified session.
       virtual void ListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void ListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // LLM agent team runs
+      //
+      // Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+      // LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+      virtual void ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      // Returns the LLM agent team configuration a run was executed with, by the run's
+      // llm_agent_team_run_config_hash.
+      virtual void GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, ::grpc::ClientUnaryReactor* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
@@ -859,6 +889,10 @@ class Sessions final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::AudioFileResource>* PrepareAsyncGetAudioFileOfSessionRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetAudioFileOfSessionRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListAudioFilesResponse>* AsyncListAudioFilesRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListAudioFilesResponse>* PrepareAsyncListAudioFilesRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* AsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* PrepareAsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* AsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
@@ -1236,6 +1270,20 @@ class Sessions final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListAudioFilesResponse>> PrepareAsyncListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListAudioFilesResponse>>(PrepareAsyncListAudioFilesRaw(context, request, cq));
     }
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>> AsyncListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>>(AsyncListLlmAgentTeamRunsRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>> PrepareAsyncListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>>(PrepareAsyncListLlmAgentTeamRunsRaw(context, request, cq));
+    }
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>> AsyncGetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>>(AsyncGetLlmAgentTeamConfigSnapshotRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>> PrepareAsyncGetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>>(PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(context, request, cq));
+    }
     class async final :
       public StubInterface::async_interface {
      public:
@@ -1344,6 +1392,10 @@ class Sessions final {
       void GetAudioFileOfSession(::grpc::ClientContext* context, const ::ondewo::nlu::GetAudioFileOfSessionRequest* request, ::ondewo::nlu::AudioFileResource* response, ::grpc::ClientUnaryReactor* reactor) override;
       void ListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response, std::function<void(::grpc::Status)>) override;
       void ListAudioFiles(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, std::function<void(::grpc::Status)>) override;
+      void ListLlmAgentTeamRuns(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, std::function<void(::grpc::Status)>) override;
+      void GetLlmAgentTeamConfigSnapshot(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response, ::grpc::ClientUnaryReactor* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -1462,6 +1514,10 @@ class Sessions final {
     ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::AudioFileResource>* PrepareAsyncGetAudioFileOfSessionRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetAudioFileOfSessionRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListAudioFilesResponse>* AsyncListAudioFilesRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListAudioFilesResponse>* PrepareAsyncListAudioFilesRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListAudioFilesRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* AsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* PrepareAsyncListLlmAgentTeamRunsRaw(::grpc::ClientContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* AsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* PrepareAsyncGetLlmAgentTeamConfigSnapshotRaw(::grpc::ClientContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest& request, ::grpc::CompletionQueue* cq) override;
     const ::grpc::internal::RpcMethod rpcmethod_DetectIntent_;
     const ::grpc::internal::RpcMethod rpcmethod_StreamingDetectIntent_;
     const ::grpc::internal::RpcMethod rpcmethod_InterruptTurn_;
@@ -1515,6 +1571,8 @@ class Sessions final {
     const ::grpc::internal::RpcMethod rpcmethod_DeleteAudioFiles_;
     const ::grpc::internal::RpcMethod rpcmethod_GetAudioFileOfSession_;
     const ::grpc::internal::RpcMethod rpcmethod_ListAudioFiles_;
+    const ::grpc::internal::RpcMethod rpcmethod_ListLlmAgentTeamRuns_;
+    const ::grpc::internal::RpcMethod rpcmethod_GetLlmAgentTeamConfigSnapshot_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
 
@@ -1675,6 +1733,14 @@ class Sessions final {
     // RPC to get a list audio files for a specific session.
     // Retrieves a single audio file that combines all audio files associated with the specified session.
     virtual ::grpc::Status ListAudioFiles(::grpc::ServerContext* context, const ::ondewo::nlu::ListAudioFilesRequest* request, ::ondewo::nlu::ListAudioFilesResponse* response);
+    // LLM agent team runs
+    //
+    // Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+    // LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+    virtual ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response);
+    // Returns the LLM agent team configuration a run was executed with, by the run's
+    // llm_agent_team_run_config_hash.
+    virtual ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response);
   };
   template <class BaseClass>
   class WithAsyncMethod_DetectIntent : public BaseClass {
@@ -2736,7 +2802,47 @@ class Sessions final {
       ::grpc::Service::RequestAsyncUnary(52, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_DetectIntent<WithAsyncMethod_StreamingDetectIntent<WithAsyncMethod_InterruptTurn<WithAsyncMethod_PrepareWarmTransferIntro<WithAsyncMethod_GetWarmTransferIntroOutcome<WithAsyncMethod_ListSessions<WithAsyncMethod_GetSession<WithAsyncMethod_CreateSession<WithAsyncMethod_CreateSessionStep<WithAsyncMethod_GetSessionStep<WithAsyncMethod_UpdateSessionStep<WithAsyncMethod_DeleteSessionStep<WithAsyncMethod_DeleteSession<WithAsyncMethod_ListSessionLabels<WithAsyncMethod_ListSessionLabelsOfAllSessions<WithAsyncMethod_ListLanguageCodesOfAllSessions<WithAsyncMethod_ListMatchedIntentsOfAllSessions<WithAsyncMethod_ListMatchedEntityTypesOfAllSessions<WithAsyncMethod_ListUserIdsOfAllSessions<WithAsyncMethod_ListIdentifiedUserIdsOfAllSessions<WithAsyncMethod_ListTagsOfAllSessions<WithAsyncMethod_ListInputContextsOfAllSessions<WithAsyncMethod_ListOutputContextsOfAllSessions<WithAsyncMethod_ListPlatformsOfAllSessions<WithAsyncMethod_ListAccountIdsOfAllSessions<WithAsyncMethod_ListPropertyIdsOfAllSessions<WithAsyncMethod_ListDatastreamIdsOfAllSessions<WithAsyncMethod_ListOriginIdsOfAllSessions<WithAsyncMethod_AddSessionLabels<WithAsyncMethod_DeleteSessionLabels<WithAsyncMethod_AddSessionComment<WithAsyncMethod_DeleteSessionComments<WithAsyncMethod_UpdateSessionComments<WithAsyncMethod_ListSessionComments<WithAsyncMethod_ListSessionCommentsOfAllSessions<WithAsyncMethod_AddSessionFeedback<WithAsyncMethod_AddSessionStepFeedback<WithAsyncMethod_GetSessionFeedback<WithAsyncMethod_UpdateSessionFeedback<WithAsyncMethod_DeleteSessionFeedback<WithAsyncMethod_ListSessionFeedback<WithAsyncMethod_ListSessionFeedbackOfAllSessions<WithAsyncMethod_GetFeedbackStatistics<WithAsyncMethod_GetFeedbackStatisticsTimeSeries<WithAsyncMethod_ListSessionReviews<WithAsyncMethod_GetSessionReview<WithAsyncMethod_GetLatestSessionReview<WithAsyncMethod_CreateSessionReview<WithAsyncMethod_GetAudioFiles<WithAsyncMethod_AddAudioFiles<WithAsyncMethod_DeleteAudioFiles<WithAsyncMethod_GetAudioFileOfSession<WithAsyncMethod_ListAudioFiles<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
+  template <class BaseClass>
+  class WithAsyncMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodAsync(53);
+    }
+    ~WithAsyncMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListLlmAgentTeamRuns(::grpc::ServerContext* context, ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::grpc::ServerAsyncResponseWriter< ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(53, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodAsync(54);
+    }
+    ~WithAsyncMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* context, ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::grpc::ServerAsyncResponseWriter< ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(54, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_DetectIntent<WithAsyncMethod_StreamingDetectIntent<WithAsyncMethod_InterruptTurn<WithAsyncMethod_PrepareWarmTransferIntro<WithAsyncMethod_GetWarmTransferIntroOutcome<WithAsyncMethod_ListSessions<WithAsyncMethod_GetSession<WithAsyncMethod_CreateSession<WithAsyncMethod_CreateSessionStep<WithAsyncMethod_GetSessionStep<WithAsyncMethod_UpdateSessionStep<WithAsyncMethod_DeleteSessionStep<WithAsyncMethod_DeleteSession<WithAsyncMethod_ListSessionLabels<WithAsyncMethod_ListSessionLabelsOfAllSessions<WithAsyncMethod_ListLanguageCodesOfAllSessions<WithAsyncMethod_ListMatchedIntentsOfAllSessions<WithAsyncMethod_ListMatchedEntityTypesOfAllSessions<WithAsyncMethod_ListUserIdsOfAllSessions<WithAsyncMethod_ListIdentifiedUserIdsOfAllSessions<WithAsyncMethod_ListTagsOfAllSessions<WithAsyncMethod_ListInputContextsOfAllSessions<WithAsyncMethod_ListOutputContextsOfAllSessions<WithAsyncMethod_ListPlatformsOfAllSessions<WithAsyncMethod_ListAccountIdsOfAllSessions<WithAsyncMethod_ListPropertyIdsOfAllSessions<WithAsyncMethod_ListDatastreamIdsOfAllSessions<WithAsyncMethod_ListOriginIdsOfAllSessions<WithAsyncMethod_AddSessionLabels<WithAsyncMethod_DeleteSessionLabels<WithAsyncMethod_AddSessionComment<WithAsyncMethod_DeleteSessionComments<WithAsyncMethod_UpdateSessionComments<WithAsyncMethod_ListSessionComments<WithAsyncMethod_ListSessionCommentsOfAllSessions<WithAsyncMethod_AddSessionFeedback<WithAsyncMethod_AddSessionStepFeedback<WithAsyncMethod_GetSessionFeedback<WithAsyncMethod_UpdateSessionFeedback<WithAsyncMethod_DeleteSessionFeedback<WithAsyncMethod_ListSessionFeedback<WithAsyncMethod_ListSessionFeedbackOfAllSessions<WithAsyncMethod_GetFeedbackStatistics<WithAsyncMethod_GetFeedbackStatisticsTimeSeries<WithAsyncMethod_ListSessionReviews<WithAsyncMethod_GetSessionReview<WithAsyncMethod_GetLatestSessionReview<WithAsyncMethod_CreateSessionReview<WithAsyncMethod_GetAudioFiles<WithAsyncMethod_AddAudioFiles<WithAsyncMethod_DeleteAudioFiles<WithAsyncMethod_GetAudioFileOfSession<WithAsyncMethod_ListAudioFiles<WithAsyncMethod_ListLlmAgentTeamRuns<WithAsyncMethod_GetLlmAgentTeamConfigSnapshot<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
   template <class BaseClass>
   class WithCallbackMethod_DetectIntent : public BaseClass {
    private:
@@ -4164,7 +4270,61 @@ class Sessions final {
     virtual ::grpc::ServerUnaryReactor* ListAudioFiles(
       ::grpc::CallbackServerContext* /*context*/, const ::ondewo::nlu::ListAudioFilesRequest* /*request*/, ::ondewo::nlu::ListAudioFilesResponse* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_DetectIntent<WithCallbackMethod_StreamingDetectIntent<WithCallbackMethod_InterruptTurn<WithCallbackMethod_PrepareWarmTransferIntro<WithCallbackMethod_GetWarmTransferIntroOutcome<WithCallbackMethod_ListSessions<WithCallbackMethod_GetSession<WithCallbackMethod_CreateSession<WithCallbackMethod_CreateSessionStep<WithCallbackMethod_GetSessionStep<WithCallbackMethod_UpdateSessionStep<WithCallbackMethod_DeleteSessionStep<WithCallbackMethod_DeleteSession<WithCallbackMethod_ListSessionLabels<WithCallbackMethod_ListSessionLabelsOfAllSessions<WithCallbackMethod_ListLanguageCodesOfAllSessions<WithCallbackMethod_ListMatchedIntentsOfAllSessions<WithCallbackMethod_ListMatchedEntityTypesOfAllSessions<WithCallbackMethod_ListUserIdsOfAllSessions<WithCallbackMethod_ListIdentifiedUserIdsOfAllSessions<WithCallbackMethod_ListTagsOfAllSessions<WithCallbackMethod_ListInputContextsOfAllSessions<WithCallbackMethod_ListOutputContextsOfAllSessions<WithCallbackMethod_ListPlatformsOfAllSessions<WithCallbackMethod_ListAccountIdsOfAllSessions<WithCallbackMethod_ListPropertyIdsOfAllSessions<WithCallbackMethod_ListDatastreamIdsOfAllSessions<WithCallbackMethod_ListOriginIdsOfAllSessions<WithCallbackMethod_AddSessionLabels<WithCallbackMethod_DeleteSessionLabels<WithCallbackMethod_AddSessionComment<WithCallbackMethod_DeleteSessionComments<WithCallbackMethod_UpdateSessionComments<WithCallbackMethod_ListSessionComments<WithCallbackMethod_ListSessionCommentsOfAllSessions<WithCallbackMethod_AddSessionFeedback<WithCallbackMethod_AddSessionStepFeedback<WithCallbackMethod_GetSessionFeedback<WithCallbackMethod_UpdateSessionFeedback<WithCallbackMethod_DeleteSessionFeedback<WithCallbackMethod_ListSessionFeedback<WithCallbackMethod_ListSessionFeedbackOfAllSessions<WithCallbackMethod_GetFeedbackStatistics<WithCallbackMethod_GetFeedbackStatisticsTimeSeries<WithCallbackMethod_ListSessionReviews<WithCallbackMethod_GetSessionReview<WithCallbackMethod_GetLatestSessionReview<WithCallbackMethod_CreateSessionReview<WithCallbackMethod_GetAudioFiles<WithCallbackMethod_AddAudioFiles<WithCallbackMethod_DeleteAudioFiles<WithCallbackMethod_GetAudioFileOfSession<WithCallbackMethod_ListAudioFiles<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
+  template <class BaseClass>
+  class WithCallbackMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodCallback(53,
+          new ::grpc::internal::CallbackUnaryHandler< ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* request, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* response) { return this->ListLlmAgentTeamRuns(context, request, response); }));}
+    void SetMessageAllocatorFor_ListLlmAgentTeamRuns(
+        ::grpc::MessageAllocator< ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(53);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListLlmAgentTeamRuns(
+      ::grpc::CallbackServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodCallback(54,
+          new ::grpc::internal::CallbackUnaryHandler< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* request, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* response) { return this->GetLlmAgentTeamConfigSnapshot(context, request, response); }));}
+    void SetMessageAllocatorFor_GetLlmAgentTeamConfigSnapshot(
+        ::grpc::MessageAllocator< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(54);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetLlmAgentTeamConfigSnapshot(
+      ::grpc::CallbackServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_DetectIntent<WithCallbackMethod_StreamingDetectIntent<WithCallbackMethod_InterruptTurn<WithCallbackMethod_PrepareWarmTransferIntro<WithCallbackMethod_GetWarmTransferIntroOutcome<WithCallbackMethod_ListSessions<WithCallbackMethod_GetSession<WithCallbackMethod_CreateSession<WithCallbackMethod_CreateSessionStep<WithCallbackMethod_GetSessionStep<WithCallbackMethod_UpdateSessionStep<WithCallbackMethod_DeleteSessionStep<WithCallbackMethod_DeleteSession<WithCallbackMethod_ListSessionLabels<WithCallbackMethod_ListSessionLabelsOfAllSessions<WithCallbackMethod_ListLanguageCodesOfAllSessions<WithCallbackMethod_ListMatchedIntentsOfAllSessions<WithCallbackMethod_ListMatchedEntityTypesOfAllSessions<WithCallbackMethod_ListUserIdsOfAllSessions<WithCallbackMethod_ListIdentifiedUserIdsOfAllSessions<WithCallbackMethod_ListTagsOfAllSessions<WithCallbackMethod_ListInputContextsOfAllSessions<WithCallbackMethod_ListOutputContextsOfAllSessions<WithCallbackMethod_ListPlatformsOfAllSessions<WithCallbackMethod_ListAccountIdsOfAllSessions<WithCallbackMethod_ListPropertyIdsOfAllSessions<WithCallbackMethod_ListDatastreamIdsOfAllSessions<WithCallbackMethod_ListOriginIdsOfAllSessions<WithCallbackMethod_AddSessionLabels<WithCallbackMethod_DeleteSessionLabels<WithCallbackMethod_AddSessionComment<WithCallbackMethod_DeleteSessionComments<WithCallbackMethod_UpdateSessionComments<WithCallbackMethod_ListSessionComments<WithCallbackMethod_ListSessionCommentsOfAllSessions<WithCallbackMethod_AddSessionFeedback<WithCallbackMethod_AddSessionStepFeedback<WithCallbackMethod_GetSessionFeedback<WithCallbackMethod_UpdateSessionFeedback<WithCallbackMethod_DeleteSessionFeedback<WithCallbackMethod_ListSessionFeedback<WithCallbackMethod_ListSessionFeedbackOfAllSessions<WithCallbackMethod_GetFeedbackStatistics<WithCallbackMethod_GetFeedbackStatisticsTimeSeries<WithCallbackMethod_ListSessionReviews<WithCallbackMethod_GetSessionReview<WithCallbackMethod_GetLatestSessionReview<WithCallbackMethod_CreateSessionReview<WithCallbackMethod_GetAudioFiles<WithCallbackMethod_AddAudioFiles<WithCallbackMethod_DeleteAudioFiles<WithCallbackMethod_GetAudioFileOfSession<WithCallbackMethod_ListAudioFiles<WithCallbackMethod_ListLlmAgentTeamRuns<WithCallbackMethod_GetLlmAgentTeamConfigSnapshot<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
   class WithGenericMethod_DetectIntent : public BaseClass {
@@ -5063,6 +5223,40 @@ class Sessions final {
     }
     // disable synchronous version of this method
     ::grpc::Status ListAudioFiles(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListAudioFilesRequest* /*request*/, ::ondewo::nlu::ListAudioFilesResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodGeneric(53);
+    }
+    ~WithGenericMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodGeneric(54);
+    }
+    ~WithGenericMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -6125,6 +6319,46 @@ class Sessions final {
     }
     void RequestListAudioFiles(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncUnary(52, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodRaw(53);
+    }
+    ~WithRawMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestListLlmAgentTeamRuns(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(53, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodRaw(54);
+    }
+    ~WithRawMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(54, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -7292,6 +7526,50 @@ class Sessions final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     virtual ::grpc::ServerUnaryReactor* ListAudioFiles(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodRawCallback(53,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->ListLlmAgentTeamRuns(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* ListLlmAgentTeamRuns(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodRawCallback(54,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetLlmAgentTeamConfigSnapshot(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetLlmAgentTeamConfigSnapshot(
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
@@ -8698,9 +8976,63 @@ class Sessions final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedListAudioFiles(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::ondewo::nlu::ListAudioFilesRequest,::ondewo::nlu::ListAudioFilesResponse>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_DetectIntent<WithStreamedUnaryMethod_InterruptTurn<WithStreamedUnaryMethod_PrepareWarmTransferIntro<WithStreamedUnaryMethod_GetWarmTransferIntroOutcome<WithStreamedUnaryMethod_ListSessions<WithStreamedUnaryMethod_GetSession<WithStreamedUnaryMethod_CreateSession<WithStreamedUnaryMethod_CreateSessionStep<WithStreamedUnaryMethod_GetSessionStep<WithStreamedUnaryMethod_UpdateSessionStep<WithStreamedUnaryMethod_DeleteSessionStep<WithStreamedUnaryMethod_DeleteSession<WithStreamedUnaryMethod_ListSessionLabels<WithStreamedUnaryMethod_ListSessionLabelsOfAllSessions<WithStreamedUnaryMethod_ListLanguageCodesOfAllSessions<WithStreamedUnaryMethod_ListMatchedIntentsOfAllSessions<WithStreamedUnaryMethod_ListMatchedEntityTypesOfAllSessions<WithStreamedUnaryMethod_ListUserIdsOfAllSessions<WithStreamedUnaryMethod_ListIdentifiedUserIdsOfAllSessions<WithStreamedUnaryMethod_ListTagsOfAllSessions<WithStreamedUnaryMethod_ListInputContextsOfAllSessions<WithStreamedUnaryMethod_ListOutputContextsOfAllSessions<WithStreamedUnaryMethod_ListPlatformsOfAllSessions<WithStreamedUnaryMethod_ListAccountIdsOfAllSessions<WithStreamedUnaryMethod_ListPropertyIdsOfAllSessions<WithStreamedUnaryMethod_ListDatastreamIdsOfAllSessions<WithStreamedUnaryMethod_ListOriginIdsOfAllSessions<WithStreamedUnaryMethod_AddSessionLabels<WithStreamedUnaryMethod_DeleteSessionLabels<WithStreamedUnaryMethod_AddSessionComment<WithStreamedUnaryMethod_DeleteSessionComments<WithStreamedUnaryMethod_UpdateSessionComments<WithStreamedUnaryMethod_ListSessionComments<WithStreamedUnaryMethod_ListSessionCommentsOfAllSessions<WithStreamedUnaryMethod_AddSessionFeedback<WithStreamedUnaryMethod_AddSessionStepFeedback<WithStreamedUnaryMethod_GetSessionFeedback<WithStreamedUnaryMethod_UpdateSessionFeedback<WithStreamedUnaryMethod_DeleteSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedbackOfAllSessions<WithStreamedUnaryMethod_GetFeedbackStatistics<WithStreamedUnaryMethod_GetFeedbackStatisticsTimeSeries<WithStreamedUnaryMethod_ListSessionReviews<WithStreamedUnaryMethod_GetSessionReview<WithStreamedUnaryMethod_GetLatestSessionReview<WithStreamedUnaryMethod_CreateSessionReview<WithStreamedUnaryMethod_GetAudioFiles<WithStreamedUnaryMethod_AddAudioFiles<WithStreamedUnaryMethod_DeleteAudioFiles<WithStreamedUnaryMethod_GetAudioFileOfSession<WithStreamedUnaryMethod_ListAudioFiles<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_ListLlmAgentTeamRuns : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_ListLlmAgentTeamRuns() {
+      ::grpc::Service::MarkMethodStreamed(53,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::ondewo::nlu::ListLlmAgentTeamRunsRequest, ::ondewo::nlu::ListLlmAgentTeamRunsResponse>* streamer) {
+                       return this->StreamedListLlmAgentTeamRuns(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_ListLlmAgentTeamRuns() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status ListLlmAgentTeamRuns(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::ListLlmAgentTeamRunsRequest* /*request*/, ::ondewo::nlu::ListLlmAgentTeamRunsResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedListLlmAgentTeamRuns(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::ondewo::nlu::ListLlmAgentTeamRunsRequest,::ondewo::nlu::ListLlmAgentTeamRunsResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_GetLlmAgentTeamConfigSnapshot : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_GetLlmAgentTeamConfigSnapshot() {
+      ::grpc::Service::MarkMethodStreamed(54,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest, ::ondewo::nlu::LlmAgentTeamConfigSnapshot>* streamer) {
+                       return this->StreamedGetLlmAgentTeamConfigSnapshot(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_GetLlmAgentTeamConfigSnapshot() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status GetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* /*context*/, const ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* /*request*/, ::ondewo::nlu::LlmAgentTeamConfigSnapshot* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedGetLlmAgentTeamConfigSnapshot(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest,::ondewo::nlu::LlmAgentTeamConfigSnapshot>* server_unary_streamer) = 0;
+  };
+  typedef WithStreamedUnaryMethod_DetectIntent<WithStreamedUnaryMethod_InterruptTurn<WithStreamedUnaryMethod_PrepareWarmTransferIntro<WithStreamedUnaryMethod_GetWarmTransferIntroOutcome<WithStreamedUnaryMethod_ListSessions<WithStreamedUnaryMethod_GetSession<WithStreamedUnaryMethod_CreateSession<WithStreamedUnaryMethod_CreateSessionStep<WithStreamedUnaryMethod_GetSessionStep<WithStreamedUnaryMethod_UpdateSessionStep<WithStreamedUnaryMethod_DeleteSessionStep<WithStreamedUnaryMethod_DeleteSession<WithStreamedUnaryMethod_ListSessionLabels<WithStreamedUnaryMethod_ListSessionLabelsOfAllSessions<WithStreamedUnaryMethod_ListLanguageCodesOfAllSessions<WithStreamedUnaryMethod_ListMatchedIntentsOfAllSessions<WithStreamedUnaryMethod_ListMatchedEntityTypesOfAllSessions<WithStreamedUnaryMethod_ListUserIdsOfAllSessions<WithStreamedUnaryMethod_ListIdentifiedUserIdsOfAllSessions<WithStreamedUnaryMethod_ListTagsOfAllSessions<WithStreamedUnaryMethod_ListInputContextsOfAllSessions<WithStreamedUnaryMethod_ListOutputContextsOfAllSessions<WithStreamedUnaryMethod_ListPlatformsOfAllSessions<WithStreamedUnaryMethod_ListAccountIdsOfAllSessions<WithStreamedUnaryMethod_ListPropertyIdsOfAllSessions<WithStreamedUnaryMethod_ListDatastreamIdsOfAllSessions<WithStreamedUnaryMethod_ListOriginIdsOfAllSessions<WithStreamedUnaryMethod_AddSessionLabels<WithStreamedUnaryMethod_DeleteSessionLabels<WithStreamedUnaryMethod_AddSessionComment<WithStreamedUnaryMethod_DeleteSessionComments<WithStreamedUnaryMethod_UpdateSessionComments<WithStreamedUnaryMethod_ListSessionComments<WithStreamedUnaryMethod_ListSessionCommentsOfAllSessions<WithStreamedUnaryMethod_AddSessionFeedback<WithStreamedUnaryMethod_AddSessionStepFeedback<WithStreamedUnaryMethod_GetSessionFeedback<WithStreamedUnaryMethod_UpdateSessionFeedback<WithStreamedUnaryMethod_DeleteSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedbackOfAllSessions<WithStreamedUnaryMethod_GetFeedbackStatistics<WithStreamedUnaryMethod_GetFeedbackStatisticsTimeSeries<WithStreamedUnaryMethod_ListSessionReviews<WithStreamedUnaryMethod_GetSessionReview<WithStreamedUnaryMethod_GetLatestSessionReview<WithStreamedUnaryMethod_CreateSessionReview<WithStreamedUnaryMethod_GetAudioFiles<WithStreamedUnaryMethod_AddAudioFiles<WithStreamedUnaryMethod_DeleteAudioFiles<WithStreamedUnaryMethod_GetAudioFileOfSession<WithStreamedUnaryMethod_ListAudioFiles<WithStreamedUnaryMethod_ListLlmAgentTeamRuns<WithStreamedUnaryMethod_GetLlmAgentTeamConfigSnapshot<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
   typedef Service SplitStreamedService;
-  typedef WithStreamedUnaryMethod_DetectIntent<WithStreamedUnaryMethod_InterruptTurn<WithStreamedUnaryMethod_PrepareWarmTransferIntro<WithStreamedUnaryMethod_GetWarmTransferIntroOutcome<WithStreamedUnaryMethod_ListSessions<WithStreamedUnaryMethod_GetSession<WithStreamedUnaryMethod_CreateSession<WithStreamedUnaryMethod_CreateSessionStep<WithStreamedUnaryMethod_GetSessionStep<WithStreamedUnaryMethod_UpdateSessionStep<WithStreamedUnaryMethod_DeleteSessionStep<WithStreamedUnaryMethod_DeleteSession<WithStreamedUnaryMethod_ListSessionLabels<WithStreamedUnaryMethod_ListSessionLabelsOfAllSessions<WithStreamedUnaryMethod_ListLanguageCodesOfAllSessions<WithStreamedUnaryMethod_ListMatchedIntentsOfAllSessions<WithStreamedUnaryMethod_ListMatchedEntityTypesOfAllSessions<WithStreamedUnaryMethod_ListUserIdsOfAllSessions<WithStreamedUnaryMethod_ListIdentifiedUserIdsOfAllSessions<WithStreamedUnaryMethod_ListTagsOfAllSessions<WithStreamedUnaryMethod_ListInputContextsOfAllSessions<WithStreamedUnaryMethod_ListOutputContextsOfAllSessions<WithStreamedUnaryMethod_ListPlatformsOfAllSessions<WithStreamedUnaryMethod_ListAccountIdsOfAllSessions<WithStreamedUnaryMethod_ListPropertyIdsOfAllSessions<WithStreamedUnaryMethod_ListDatastreamIdsOfAllSessions<WithStreamedUnaryMethod_ListOriginIdsOfAllSessions<WithStreamedUnaryMethod_AddSessionLabels<WithStreamedUnaryMethod_DeleteSessionLabels<WithStreamedUnaryMethod_AddSessionComment<WithStreamedUnaryMethod_DeleteSessionComments<WithStreamedUnaryMethod_UpdateSessionComments<WithStreamedUnaryMethod_ListSessionComments<WithStreamedUnaryMethod_ListSessionCommentsOfAllSessions<WithStreamedUnaryMethod_AddSessionFeedback<WithStreamedUnaryMethod_AddSessionStepFeedback<WithStreamedUnaryMethod_GetSessionFeedback<WithStreamedUnaryMethod_UpdateSessionFeedback<WithStreamedUnaryMethod_DeleteSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedbackOfAllSessions<WithStreamedUnaryMethod_GetFeedbackStatistics<WithStreamedUnaryMethod_GetFeedbackStatisticsTimeSeries<WithStreamedUnaryMethod_ListSessionReviews<WithStreamedUnaryMethod_GetSessionReview<WithStreamedUnaryMethod_GetLatestSessionReview<WithStreamedUnaryMethod_CreateSessionReview<WithStreamedUnaryMethod_GetAudioFiles<WithStreamedUnaryMethod_AddAudioFiles<WithStreamedUnaryMethod_DeleteAudioFiles<WithStreamedUnaryMethod_GetAudioFileOfSession<WithStreamedUnaryMethod_ListAudioFiles<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
+  typedef WithStreamedUnaryMethod_DetectIntent<WithStreamedUnaryMethod_InterruptTurn<WithStreamedUnaryMethod_PrepareWarmTransferIntro<WithStreamedUnaryMethod_GetWarmTransferIntroOutcome<WithStreamedUnaryMethod_ListSessions<WithStreamedUnaryMethod_GetSession<WithStreamedUnaryMethod_CreateSession<WithStreamedUnaryMethod_CreateSessionStep<WithStreamedUnaryMethod_GetSessionStep<WithStreamedUnaryMethod_UpdateSessionStep<WithStreamedUnaryMethod_DeleteSessionStep<WithStreamedUnaryMethod_DeleteSession<WithStreamedUnaryMethod_ListSessionLabels<WithStreamedUnaryMethod_ListSessionLabelsOfAllSessions<WithStreamedUnaryMethod_ListLanguageCodesOfAllSessions<WithStreamedUnaryMethod_ListMatchedIntentsOfAllSessions<WithStreamedUnaryMethod_ListMatchedEntityTypesOfAllSessions<WithStreamedUnaryMethod_ListUserIdsOfAllSessions<WithStreamedUnaryMethod_ListIdentifiedUserIdsOfAllSessions<WithStreamedUnaryMethod_ListTagsOfAllSessions<WithStreamedUnaryMethod_ListInputContextsOfAllSessions<WithStreamedUnaryMethod_ListOutputContextsOfAllSessions<WithStreamedUnaryMethod_ListPlatformsOfAllSessions<WithStreamedUnaryMethod_ListAccountIdsOfAllSessions<WithStreamedUnaryMethod_ListPropertyIdsOfAllSessions<WithStreamedUnaryMethod_ListDatastreamIdsOfAllSessions<WithStreamedUnaryMethod_ListOriginIdsOfAllSessions<WithStreamedUnaryMethod_AddSessionLabels<WithStreamedUnaryMethod_DeleteSessionLabels<WithStreamedUnaryMethod_AddSessionComment<WithStreamedUnaryMethod_DeleteSessionComments<WithStreamedUnaryMethod_UpdateSessionComments<WithStreamedUnaryMethod_ListSessionComments<WithStreamedUnaryMethod_ListSessionCommentsOfAllSessions<WithStreamedUnaryMethod_AddSessionFeedback<WithStreamedUnaryMethod_AddSessionStepFeedback<WithStreamedUnaryMethod_GetSessionFeedback<WithStreamedUnaryMethod_UpdateSessionFeedback<WithStreamedUnaryMethod_DeleteSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedback<WithStreamedUnaryMethod_ListSessionFeedbackOfAllSessions<WithStreamedUnaryMethod_GetFeedbackStatistics<WithStreamedUnaryMethod_GetFeedbackStatisticsTimeSeries<WithStreamedUnaryMethod_ListSessionReviews<WithStreamedUnaryMethod_GetSessionReview<WithStreamedUnaryMethod_GetLatestSessionReview<WithStreamedUnaryMethod_CreateSessionReview<WithStreamedUnaryMethod_GetAudioFiles<WithStreamedUnaryMethod_AddAudioFiles<WithStreamedUnaryMethod_DeleteAudioFiles<WithStreamedUnaryMethod_GetAudioFileOfSession<WithStreamedUnaryMethod_ListAudioFiles<WithStreamedUnaryMethod_ListLlmAgentTeamRuns<WithStreamedUnaryMethod_GetLlmAgentTeamConfigSnapshot<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
 };
 
 }  // namespace nlu

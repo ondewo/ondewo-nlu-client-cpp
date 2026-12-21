@@ -174,6 +174,9 @@ extern GetFeedbackStatisticsTimeSeriesResponseDefaultTypeInternal _GetFeedbackSt
 class GetLatestSessionReviewRequest;
 struct GetLatestSessionReviewRequestDefaultTypeInternal;
 extern GetLatestSessionReviewRequestDefaultTypeInternal _GetLatestSessionReviewRequest_default_instance_;
+class GetLlmAgentTeamConfigSnapshotRequest;
+struct GetLlmAgentTeamConfigSnapshotRequestDefaultTypeInternal;
+extern GetLlmAgentTeamConfigSnapshotRequestDefaultTypeInternal _GetLlmAgentTeamConfigSnapshotRequest_default_instance_;
 class GetSessionFeedbackRequest;
 struct GetSessionFeedbackRequestDefaultTypeInternal;
 extern GetSessionFeedbackRequestDefaultTypeInternal _GetSessionFeedbackRequest_default_instance_;
@@ -243,6 +246,12 @@ extern ListLanguageCodesOfAllSessionsRequestDefaultTypeInternal _ListLanguageCod
 class ListLanguageCodesResponse;
 struct ListLanguageCodesResponseDefaultTypeInternal;
 extern ListLanguageCodesResponseDefaultTypeInternal _ListLanguageCodesResponse_default_instance_;
+class ListLlmAgentTeamRunsRequest;
+struct ListLlmAgentTeamRunsRequestDefaultTypeInternal;
+extern ListLlmAgentTeamRunsRequestDefaultTypeInternal _ListLlmAgentTeamRunsRequest_default_instance_;
+class ListLlmAgentTeamRunsResponse;
+struct ListLlmAgentTeamRunsResponseDefaultTypeInternal;
+extern ListLlmAgentTeamRunsResponseDefaultTypeInternal _ListLlmAgentTeamRunsResponse_default_instance_;
 class ListMatchedEntityTypesOfAllSessionsRequest;
 struct ListMatchedEntityTypesOfAllSessionsRequestDefaultTypeInternal;
 extern ListMatchedEntityTypesOfAllSessionsRequestDefaultTypeInternal _ListMatchedEntityTypesOfAllSessionsRequest_default_instance_;
@@ -333,6 +342,15 @@ extern ListUserIdsResponseDefaultTypeInternal _ListUserIdsResponse_default_insta
 class LlmAgentNodeEvent;
 struct LlmAgentNodeEventDefaultTypeInternal;
 extern LlmAgentNodeEventDefaultTypeInternal _LlmAgentNodeEvent_default_instance_;
+class LlmAgentTeamConfigSnapshot;
+struct LlmAgentTeamConfigSnapshotDefaultTypeInternal;
+extern LlmAgentTeamConfigSnapshotDefaultTypeInternal _LlmAgentTeamConfigSnapshot_default_instance_;
+class LlmAgentTeamRun;
+struct LlmAgentTeamRunDefaultTypeInternal;
+extern LlmAgentTeamRunDefaultTypeInternal _LlmAgentTeamRun_default_instance_;
+class LlmAgentTeamRunFilter;
+struct LlmAgentTeamRunFilterDefaultTypeInternal;
+extern LlmAgentTeamRunFilterDefaultTypeInternal _LlmAgentTeamRunFilter_default_instance_;
 class LlmAgentUsage;
 struct LlmAgentUsageDefaultTypeInternal;
 extern LlmAgentUsageDefaultTypeInternal _LlmAgentUsage_default_instance_;
@@ -545,6 +563,7 @@ template<> ::ondewo::nlu::GetFeedbackStatisticsResponse* Arena::CreateMaybeMessa
 template<> ::ondewo::nlu::GetFeedbackStatisticsTimeSeriesRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetFeedbackStatisticsTimeSeriesRequest>(Arena*);
 template<> ::ondewo::nlu::GetFeedbackStatisticsTimeSeriesResponse* Arena::CreateMaybeMessage<::ondewo::nlu::GetFeedbackStatisticsTimeSeriesResponse>(Arena*);
 template<> ::ondewo::nlu::GetLatestSessionReviewRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetLatestSessionReviewRequest>(Arena*);
+template<> ::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetLlmAgentTeamConfigSnapshotRequest>(Arena*);
 template<> ::ondewo::nlu::GetSessionFeedbackRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetSessionFeedbackRequest>(Arena*);
 template<> ::ondewo::nlu::GetSessionRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetSessionRequest>(Arena*);
 template<> ::ondewo::nlu::GetSessionReviewRequest* Arena::CreateMaybeMessage<::ondewo::nlu::GetSessionReviewRequest>(Arena*);
@@ -568,6 +587,8 @@ template<> ::ondewo::nlu::ListInputContextsOfAllSessionsRequest* Arena::CreateMa
 template<> ::ondewo::nlu::ListInputContextsResponse* Arena::CreateMaybeMessage<::ondewo::nlu::ListInputContextsResponse>(Arena*);
 template<> ::ondewo::nlu::ListLanguageCodesOfAllSessionsRequest* Arena::CreateMaybeMessage<::ondewo::nlu::ListLanguageCodesOfAllSessionsRequest>(Arena*);
 template<> ::ondewo::nlu::ListLanguageCodesResponse* Arena::CreateMaybeMessage<::ondewo::nlu::ListLanguageCodesResponse>(Arena*);
+template<> ::ondewo::nlu::ListLlmAgentTeamRunsRequest* Arena::CreateMaybeMessage<::ondewo::nlu::ListLlmAgentTeamRunsRequest>(Arena*);
+template<> ::ondewo::nlu::ListLlmAgentTeamRunsResponse* Arena::CreateMaybeMessage<::ondewo::nlu::ListLlmAgentTeamRunsResponse>(Arena*);
 template<> ::ondewo::nlu::ListMatchedEntityTypesOfAllSessionsRequest* Arena::CreateMaybeMessage<::ondewo::nlu::ListMatchedEntityTypesOfAllSessionsRequest>(Arena*);
 template<> ::ondewo::nlu::ListMatchedEntityTypesResponse* Arena::CreateMaybeMessage<::ondewo::nlu::ListMatchedEntityTypesResponse>(Arena*);
 template<> ::ondewo::nlu::ListMatchedIntentsOfAllSessionsRequest* Arena::CreateMaybeMessage<::ondewo::nlu::ListMatchedIntentsOfAllSessionsRequest>(Arena*);
@@ -598,6 +619,9 @@ template<> ::ondewo::nlu::ListTagsResponse* Arena::CreateMaybeMessage<::ondewo::
 template<> ::ondewo::nlu::ListUserIdsOfAllSessionsRequest* Arena::CreateMaybeMessage<::ondewo::nlu::ListUserIdsOfAllSessionsRequest>(Arena*);
 template<> ::ondewo::nlu::ListUserIdsResponse* Arena::CreateMaybeMessage<::ondewo::nlu::ListUserIdsResponse>(Arena*);
 template<> ::ondewo::nlu::LlmAgentNodeEvent* Arena::CreateMaybeMessage<::ondewo::nlu::LlmAgentNodeEvent>(Arena*);
+template<> ::ondewo::nlu::LlmAgentTeamConfigSnapshot* Arena::CreateMaybeMessage<::ondewo::nlu::LlmAgentTeamConfigSnapshot>(Arena*);
+template<> ::ondewo::nlu::LlmAgentTeamRun* Arena::CreateMaybeMessage<::ondewo::nlu::LlmAgentTeamRun>(Arena*);
+template<> ::ondewo::nlu::LlmAgentTeamRunFilter* Arena::CreateMaybeMessage<::ondewo::nlu::LlmAgentTeamRunFilter>(Arena*);
 template<> ::ondewo::nlu::LlmAgentUsage* Arena::CreateMaybeMessage<::ondewo::nlu::LlmAgentUsage>(Arena*);
 template<> ::ondewo::nlu::LlmBaseUrlUsage* Arena::CreateMaybeMessage<::ondewo::nlu::LlmBaseUrlUsage>(Arena*);
 template<> ::ondewo::nlu::LlmCacheStats* Arena::CreateMaybeMessage<::ondewo::nlu::LlmCacheStats>(Arena*);
@@ -1319,6 +1343,33 @@ inline bool AudioFileResourceType_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AudioFileResourceType* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AudioFileResourceType>(
     AudioFileResourceType_descriptor(), name, value);
+}
+enum LlmAgentTeamRunStatus : int {
+  LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED = 0,
+  LLM_AGENT_TEAM_RUN_STATUS_COMPLETED = 1,
+  LLM_AGENT_TEAM_RUN_STATUS_FAILED = 2,
+  LLM_AGENT_TEAM_RUN_STATUS_STOPPED = 3,
+  LlmAgentTeamRunStatus_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  LlmAgentTeamRunStatus_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool LlmAgentTeamRunStatus_IsValid(int value);
+constexpr LlmAgentTeamRunStatus LlmAgentTeamRunStatus_MIN = LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED;
+constexpr LlmAgentTeamRunStatus LlmAgentTeamRunStatus_MAX = LLM_AGENT_TEAM_RUN_STATUS_STOPPED;
+constexpr int LlmAgentTeamRunStatus_ARRAYSIZE = LlmAgentTeamRunStatus_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* LlmAgentTeamRunStatus_descriptor();
+template<typename T>
+inline const std::string& LlmAgentTeamRunStatus_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, LlmAgentTeamRunStatus>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function LlmAgentTeamRunStatus_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    LlmAgentTeamRunStatus_descriptor(), enum_t_value);
+}
+inline bool LlmAgentTeamRunStatus_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, LlmAgentTeamRunStatus* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<LlmAgentTeamRunStatus>(
+    LlmAgentTeamRunStatus_descriptor(), name, value);
 }
 // ===================================================================
 
@@ -8161,6 +8212,7 @@ class LlmTelemetryReport final :
     kFinishReasonDistributionFieldNumber = 14,
     kReasoningEffortDistributionFieldNumber = 15,
     kBaseUrlsUsedFieldNumber = 21,
+    kLlmAgentNodeEventsFieldNumber = 22,
     kLlmTokenUsageFieldNumber = 1,
     kLatencyStatsFieldNumber = 11,
     kCacheStatsFieldNumber = 12,
@@ -8336,6 +8388,24 @@ class LlmTelemetryReport final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmBaseUrlUsage >&
       base_urls_used() const;
 
+  // repeated .ondewo.nlu.LlmAgentNodeEvent llm_agent_node_events = 22;
+  int llm_agent_node_events_size() const;
+  private:
+  int _internal_llm_agent_node_events_size() const;
+  public:
+  void clear_llm_agent_node_events();
+  ::ondewo::nlu::LlmAgentNodeEvent* mutable_llm_agent_node_events(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentNodeEvent >*
+      mutable_llm_agent_node_events();
+  private:
+  const ::ondewo::nlu::LlmAgentNodeEvent& _internal_llm_agent_node_events(int index) const;
+  ::ondewo::nlu::LlmAgentNodeEvent* _internal_add_llm_agent_node_events();
+  public:
+  const ::ondewo::nlu::LlmAgentNodeEvent& llm_agent_node_events(int index) const;
+  ::ondewo::nlu::LlmAgentNodeEvent* add_llm_agent_node_events();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentNodeEvent >&
+      llm_agent_node_events() const;
+
   // .ondewo.nlu.LlmTokenUsage llm_token_usage = 1;
   bool has_llm_token_usage() const;
   private:
@@ -8506,6 +8576,7 @@ class LlmTelemetryReport final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmFinishReasonStat > finish_reason_distribution_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmReasoningEffortStat > reasoning_effort_distribution_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmBaseUrlUsage > base_urls_used_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentNodeEvent > llm_agent_node_events_;
     ::ondewo::nlu::LlmTokenUsage* llm_token_usage_;
     ::ondewo::nlu::LlmLatencyStats* latency_stats_;
     ::ondewo::nlu::LlmCacheStats* cache_stats_;
@@ -35403,6 +35474,1395 @@ class GetAudioFileOfSessionRequest final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
 };
+// -------------------------------------------------------------------
+
+class LlmAgentTeamRun final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.LlmAgentTeamRun) */ {
+ public:
+  inline LlmAgentTeamRun() : LlmAgentTeamRun(nullptr) {}
+  ~LlmAgentTeamRun() override;
+  explicit PROTOBUF_CONSTEXPR LlmAgentTeamRun(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  LlmAgentTeamRun(const LlmAgentTeamRun& from);
+  LlmAgentTeamRun(LlmAgentTeamRun&& from) noexcept
+    : LlmAgentTeamRun() {
+    *this = ::std::move(from);
+  }
+
+  inline LlmAgentTeamRun& operator=(const LlmAgentTeamRun& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline LlmAgentTeamRun& operator=(LlmAgentTeamRun&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const LlmAgentTeamRun& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const LlmAgentTeamRun* internal_default_instance() {
+    return reinterpret_cast<const LlmAgentTeamRun*>(
+               &_LlmAgentTeamRun_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    148;
+
+  friend void swap(LlmAgentTeamRun& a, LlmAgentTeamRun& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(LlmAgentTeamRun* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(LlmAgentTeamRun* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  LlmAgentTeamRun* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<LlmAgentTeamRun>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const LlmAgentTeamRun& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const LlmAgentTeamRun& from) {
+    LlmAgentTeamRun::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(LlmAgentTeamRun* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.LlmAgentTeamRun";
+  }
+  protected:
+  explicit LlmAgentTeamRun(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kNameFieldNumber = 1,
+    kLlmAgentTeamRunSessionIdFieldNumber = 2,
+    kLlmAgentTeamRunSessionStepIdFieldNumber = 3,
+    kLlmAgentTeamRunCcaiServiceNameFieldNumber = 4,
+    kLlmAgentTeamRunCcaiServiceDisplayNameFieldNumber = 5,
+    kLlmAgentTeamRunLanguageCodeFieldNumber = 6,
+    kLlmAgentTeamRunUserQueryTextFieldNumber = 11,
+    kLlmAgentTeamRunConfigHashFieldNumber = 12,
+    kCreatedByFieldNumber = 14,
+    kLlmAgentTeamRunStartTimeFieldNumber = 7,
+    kCreatedAtFieldNumber = 13,
+    kLlmAgentTeamRunDurationInSFieldNumber = 8,
+    kLlmAgentTeamRunStatusFieldNumber = 9,
+    kLlmAgentTeamRunNodeRunCountFieldNumber = 10,
+  };
+  // string name = 1;
+  void clear_name();
+  const std::string& name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_name();
+  PROTOBUF_NODISCARD std::string* release_name();
+  void set_allocated_name(std::string* name);
+  private:
+  const std::string& _internal_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_name(const std::string& value);
+  std::string* _internal_mutable_name();
+  public:
+
+  // string llm_agent_team_run_session_id = 2;
+  void clear_llm_agent_team_run_session_id();
+  const std::string& llm_agent_team_run_session_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_session_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_session_id();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_session_id();
+  void set_allocated_llm_agent_team_run_session_id(std::string* llm_agent_team_run_session_id);
+  private:
+  const std::string& _internal_llm_agent_team_run_session_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_session_id(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_session_id();
+  public:
+
+  // string llm_agent_team_run_session_step_id = 3;
+  void clear_llm_agent_team_run_session_step_id();
+  const std::string& llm_agent_team_run_session_step_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_session_step_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_session_step_id();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_session_step_id();
+  void set_allocated_llm_agent_team_run_session_step_id(std::string* llm_agent_team_run_session_step_id);
+  private:
+  const std::string& _internal_llm_agent_team_run_session_step_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_session_step_id(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_session_step_id();
+  public:
+
+  // string llm_agent_team_run_ccai_service_name = 4;
+  void clear_llm_agent_team_run_ccai_service_name();
+  const std::string& llm_agent_team_run_ccai_service_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_ccai_service_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_ccai_service_name();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_ccai_service_name();
+  void set_allocated_llm_agent_team_run_ccai_service_name(std::string* llm_agent_team_run_ccai_service_name);
+  private:
+  const std::string& _internal_llm_agent_team_run_ccai_service_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_ccai_service_name(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_ccai_service_name();
+  public:
+
+  // string llm_agent_team_run_ccai_service_display_name = 5;
+  void clear_llm_agent_team_run_ccai_service_display_name();
+  const std::string& llm_agent_team_run_ccai_service_display_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_ccai_service_display_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_ccai_service_display_name();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_ccai_service_display_name();
+  void set_allocated_llm_agent_team_run_ccai_service_display_name(std::string* llm_agent_team_run_ccai_service_display_name);
+  private:
+  const std::string& _internal_llm_agent_team_run_ccai_service_display_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_ccai_service_display_name(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_ccai_service_display_name();
+  public:
+
+  // string llm_agent_team_run_language_code = 6;
+  void clear_llm_agent_team_run_language_code();
+  const std::string& llm_agent_team_run_language_code() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_language_code(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_language_code();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_language_code();
+  void set_allocated_llm_agent_team_run_language_code(std::string* llm_agent_team_run_language_code);
+  private:
+  const std::string& _internal_llm_agent_team_run_language_code() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_language_code(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_language_code();
+  public:
+
+  // string llm_agent_team_run_user_query_text = 11;
+  void clear_llm_agent_team_run_user_query_text();
+  const std::string& llm_agent_team_run_user_query_text() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_user_query_text(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_user_query_text();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_user_query_text();
+  void set_allocated_llm_agent_team_run_user_query_text(std::string* llm_agent_team_run_user_query_text);
+  private:
+  const std::string& _internal_llm_agent_team_run_user_query_text() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_user_query_text(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_user_query_text();
+  public:
+
+  // string llm_agent_team_run_config_hash = 12;
+  void clear_llm_agent_team_run_config_hash();
+  const std::string& llm_agent_team_run_config_hash() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_run_config_hash(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_run_config_hash();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_run_config_hash();
+  void set_allocated_llm_agent_team_run_config_hash(std::string* llm_agent_team_run_config_hash);
+  private:
+  const std::string& _internal_llm_agent_team_run_config_hash() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_run_config_hash(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_run_config_hash();
+  public:
+
+  // string created_by = 14;
+  void clear_created_by();
+  const std::string& created_by() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_created_by(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_created_by();
+  PROTOBUF_NODISCARD std::string* release_created_by();
+  void set_allocated_created_by(std::string* created_by);
+  private:
+  const std::string& _internal_created_by() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_created_by(const std::string& value);
+  std::string* _internal_mutable_created_by();
+  public:
+
+  // .google.protobuf.Timestamp llm_agent_team_run_start_time = 7;
+  bool has_llm_agent_team_run_start_time() const;
+  private:
+  bool _internal_has_llm_agent_team_run_start_time() const;
+  public:
+  void clear_llm_agent_team_run_start_time();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& llm_agent_team_run_start_time() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_llm_agent_team_run_start_time();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_llm_agent_team_run_start_time();
+  void set_allocated_llm_agent_team_run_start_time(::PROTOBUF_NAMESPACE_ID::Timestamp* llm_agent_team_run_start_time);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_llm_agent_team_run_start_time() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_llm_agent_team_run_start_time();
+  public:
+  void unsafe_arena_set_allocated_llm_agent_team_run_start_time(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* llm_agent_team_run_start_time);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_llm_agent_team_run_start_time();
+
+  // .google.protobuf.Timestamp created_at = 13;
+  bool has_created_at() const;
+  private:
+  bool _internal_has_created_at() const;
+  public:
+  void clear_created_at();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_at() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_created_at();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_created_at();
+  void set_allocated_created_at(::PROTOBUF_NAMESPACE_ID::Timestamp* created_at);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_created_at() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_created_at();
+  public:
+  void unsafe_arena_set_allocated_created_at(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_created_at();
+
+  // float llm_agent_team_run_duration_in_s = 8;
+  void clear_llm_agent_team_run_duration_in_s();
+  float llm_agent_team_run_duration_in_s() const;
+  void set_llm_agent_team_run_duration_in_s(float value);
+  private:
+  float _internal_llm_agent_team_run_duration_in_s() const;
+  void _internal_set_llm_agent_team_run_duration_in_s(float value);
+  public:
+
+  // .ondewo.nlu.LlmAgentTeamRunStatus llm_agent_team_run_status = 9;
+  void clear_llm_agent_team_run_status();
+  ::ondewo::nlu::LlmAgentTeamRunStatus llm_agent_team_run_status() const;
+  void set_llm_agent_team_run_status(::ondewo::nlu::LlmAgentTeamRunStatus value);
+  private:
+  ::ondewo::nlu::LlmAgentTeamRunStatus _internal_llm_agent_team_run_status() const;
+  void _internal_set_llm_agent_team_run_status(::ondewo::nlu::LlmAgentTeamRunStatus value);
+  public:
+
+  // int32 llm_agent_team_run_node_run_count = 10;
+  void clear_llm_agent_team_run_node_run_count();
+  int32_t llm_agent_team_run_node_run_count() const;
+  void set_llm_agent_team_run_node_run_count(int32_t value);
+  private:
+  int32_t _internal_llm_agent_team_run_node_run_count() const;
+  void _internal_set_llm_agent_team_run_node_run_count(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.LlmAgentTeamRun)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_session_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_session_step_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_ccai_service_name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_ccai_service_display_name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_language_code_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_user_query_text_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_run_config_hash_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr created_by_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* llm_agent_team_run_start_time_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at_;
+    float llm_agent_team_run_duration_in_s_;
+    int llm_agent_team_run_status_;
+    int32_t llm_agent_team_run_node_run_count_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class LlmAgentTeamRunFilter final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.LlmAgentTeamRunFilter) */ {
+ public:
+  inline LlmAgentTeamRunFilter() : LlmAgentTeamRunFilter(nullptr) {}
+  ~LlmAgentTeamRunFilter() override;
+  explicit PROTOBUF_CONSTEXPR LlmAgentTeamRunFilter(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  LlmAgentTeamRunFilter(const LlmAgentTeamRunFilter& from);
+  LlmAgentTeamRunFilter(LlmAgentTeamRunFilter&& from) noexcept
+    : LlmAgentTeamRunFilter() {
+    *this = ::std::move(from);
+  }
+
+  inline LlmAgentTeamRunFilter& operator=(const LlmAgentTeamRunFilter& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline LlmAgentTeamRunFilter& operator=(LlmAgentTeamRunFilter&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const LlmAgentTeamRunFilter& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const LlmAgentTeamRunFilter* internal_default_instance() {
+    return reinterpret_cast<const LlmAgentTeamRunFilter*>(
+               &_LlmAgentTeamRunFilter_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    149;
+
+  friend void swap(LlmAgentTeamRunFilter& a, LlmAgentTeamRunFilter& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(LlmAgentTeamRunFilter* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(LlmAgentTeamRunFilter* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  LlmAgentTeamRunFilter* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<LlmAgentTeamRunFilter>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const LlmAgentTeamRunFilter& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const LlmAgentTeamRunFilter& from) {
+    LlmAgentTeamRunFilter::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(LlmAgentTeamRunFilter* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.LlmAgentTeamRunFilter";
+  }
+  protected:
+  explicit LlmAgentTeamRunFilter(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kCcaiServiceNamesFieldNumber = 1,
+    kSessionIdsFieldNumber = 2,
+    kStatusesFieldNumber = 3,
+    kLanguageCodesFieldNumber = 6,
+    kEarliestFieldNumber = 4,
+    kLatestFieldNumber = 5,
+  };
+  // repeated string ccai_service_names = 1;
+  int ccai_service_names_size() const;
+  private:
+  int _internal_ccai_service_names_size() const;
+  public:
+  void clear_ccai_service_names();
+  const std::string& ccai_service_names(int index) const;
+  std::string* mutable_ccai_service_names(int index);
+  void set_ccai_service_names(int index, const std::string& value);
+  void set_ccai_service_names(int index, std::string&& value);
+  void set_ccai_service_names(int index, const char* value);
+  void set_ccai_service_names(int index, const char* value, size_t size);
+  std::string* add_ccai_service_names();
+  void add_ccai_service_names(const std::string& value);
+  void add_ccai_service_names(std::string&& value);
+  void add_ccai_service_names(const char* value);
+  void add_ccai_service_names(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& ccai_service_names() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_ccai_service_names();
+  private:
+  const std::string& _internal_ccai_service_names(int index) const;
+  std::string* _internal_add_ccai_service_names();
+  public:
+
+  // repeated string session_ids = 2;
+  int session_ids_size() const;
+  private:
+  int _internal_session_ids_size() const;
+  public:
+  void clear_session_ids();
+  const std::string& session_ids(int index) const;
+  std::string* mutable_session_ids(int index);
+  void set_session_ids(int index, const std::string& value);
+  void set_session_ids(int index, std::string&& value);
+  void set_session_ids(int index, const char* value);
+  void set_session_ids(int index, const char* value, size_t size);
+  std::string* add_session_ids();
+  void add_session_ids(const std::string& value);
+  void add_session_ids(std::string&& value);
+  void add_session_ids(const char* value);
+  void add_session_ids(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& session_ids() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_session_ids();
+  private:
+  const std::string& _internal_session_ids(int index) const;
+  std::string* _internal_add_session_ids();
+  public:
+
+  // repeated .ondewo.nlu.LlmAgentTeamRunStatus statuses = 3;
+  int statuses_size() const;
+  private:
+  int _internal_statuses_size() const;
+  public:
+  void clear_statuses();
+  private:
+  ::ondewo::nlu::LlmAgentTeamRunStatus _internal_statuses(int index) const;
+  void _internal_add_statuses(::ondewo::nlu::LlmAgentTeamRunStatus value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>* _internal_mutable_statuses();
+  public:
+  ::ondewo::nlu::LlmAgentTeamRunStatus statuses(int index) const;
+  void set_statuses(int index, ::ondewo::nlu::LlmAgentTeamRunStatus value);
+  void add_statuses(::ondewo::nlu::LlmAgentTeamRunStatus value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>& statuses() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>* mutable_statuses();
+
+  // repeated string language_codes = 6;
+  int language_codes_size() const;
+  private:
+  int _internal_language_codes_size() const;
+  public:
+  void clear_language_codes();
+  const std::string& language_codes(int index) const;
+  std::string* mutable_language_codes(int index);
+  void set_language_codes(int index, const std::string& value);
+  void set_language_codes(int index, std::string&& value);
+  void set_language_codes(int index, const char* value);
+  void set_language_codes(int index, const char* value, size_t size);
+  std::string* add_language_codes();
+  void add_language_codes(const std::string& value);
+  void add_language_codes(std::string&& value);
+  void add_language_codes(const char* value);
+  void add_language_codes(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& language_codes() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_language_codes();
+  private:
+  const std::string& _internal_language_codes(int index) const;
+  std::string* _internal_add_language_codes();
+  public:
+
+  // .google.protobuf.Timestamp earliest = 4;
+  bool has_earliest() const;
+  private:
+  bool _internal_has_earliest() const;
+  public:
+  void clear_earliest();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& earliest() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_earliest();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_earliest();
+  void set_allocated_earliest(::PROTOBUF_NAMESPACE_ID::Timestamp* earliest);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_earliest() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_earliest();
+  public:
+  void unsafe_arena_set_allocated_earliest(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* earliest);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_earliest();
+
+  // .google.protobuf.Timestamp latest = 5;
+  bool has_latest() const;
+  private:
+  bool _internal_has_latest() const;
+  public:
+  void clear_latest();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& latest() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_latest();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_latest();
+  void set_allocated_latest(::PROTOBUF_NAMESPACE_ID::Timestamp* latest);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_latest() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_latest();
+  public:
+  void unsafe_arena_set_allocated_latest(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* latest);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_latest();
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.LlmAgentTeamRunFilter)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> ccai_service_names_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> session_ids_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField<int> statuses_;
+    mutable std::atomic<int> _statuses_cached_byte_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> language_codes_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* earliest_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* latest_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ListLlmAgentTeamRunsRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.ListLlmAgentTeamRunsRequest) */ {
+ public:
+  inline ListLlmAgentTeamRunsRequest() : ListLlmAgentTeamRunsRequest(nullptr) {}
+  ~ListLlmAgentTeamRunsRequest() override;
+  explicit PROTOBUF_CONSTEXPR ListLlmAgentTeamRunsRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ListLlmAgentTeamRunsRequest(const ListLlmAgentTeamRunsRequest& from);
+  ListLlmAgentTeamRunsRequest(ListLlmAgentTeamRunsRequest&& from) noexcept
+    : ListLlmAgentTeamRunsRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline ListLlmAgentTeamRunsRequest& operator=(const ListLlmAgentTeamRunsRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ListLlmAgentTeamRunsRequest& operator=(ListLlmAgentTeamRunsRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ListLlmAgentTeamRunsRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ListLlmAgentTeamRunsRequest* internal_default_instance() {
+    return reinterpret_cast<const ListLlmAgentTeamRunsRequest*>(
+               &_ListLlmAgentTeamRunsRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    150;
+
+  friend void swap(ListLlmAgentTeamRunsRequest& a, ListLlmAgentTeamRunsRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ListLlmAgentTeamRunsRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ListLlmAgentTeamRunsRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ListLlmAgentTeamRunsRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ListLlmAgentTeamRunsRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ListLlmAgentTeamRunsRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ListLlmAgentTeamRunsRequest& from) {
+    ListLlmAgentTeamRunsRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ListLlmAgentTeamRunsRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.ListLlmAgentTeamRunsRequest";
+  }
+  protected:
+  explicit ListLlmAgentTeamRunsRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kParentFieldNumber = 1,
+    kPageTokenFieldNumber = 3,
+    kLlmAgentTeamRunFilterFieldNumber = 2,
+    kFieldMaskFieldNumber = 4,
+  };
+  // string parent = 1;
+  void clear_parent();
+  const std::string& parent() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_parent(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_parent();
+  PROTOBUF_NODISCARD std::string* release_parent();
+  void set_allocated_parent(std::string* parent);
+  private:
+  const std::string& _internal_parent() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_parent(const std::string& value);
+  std::string* _internal_mutable_parent();
+  public:
+
+  // string page_token = 3;
+  void clear_page_token();
+  const std::string& page_token() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_page_token(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_page_token();
+  PROTOBUF_NODISCARD std::string* release_page_token();
+  void set_allocated_page_token(std::string* page_token);
+  private:
+  const std::string& _internal_page_token() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_page_token(const std::string& value);
+  std::string* _internal_mutable_page_token();
+  public:
+
+  // .ondewo.nlu.LlmAgentTeamRunFilter llm_agent_team_run_filter = 2;
+  bool has_llm_agent_team_run_filter() const;
+  private:
+  bool _internal_has_llm_agent_team_run_filter() const;
+  public:
+  void clear_llm_agent_team_run_filter();
+  const ::ondewo::nlu::LlmAgentTeamRunFilter& llm_agent_team_run_filter() const;
+  PROTOBUF_NODISCARD ::ondewo::nlu::LlmAgentTeamRunFilter* release_llm_agent_team_run_filter();
+  ::ondewo::nlu::LlmAgentTeamRunFilter* mutable_llm_agent_team_run_filter();
+  void set_allocated_llm_agent_team_run_filter(::ondewo::nlu::LlmAgentTeamRunFilter* llm_agent_team_run_filter);
+  private:
+  const ::ondewo::nlu::LlmAgentTeamRunFilter& _internal_llm_agent_team_run_filter() const;
+  ::ondewo::nlu::LlmAgentTeamRunFilter* _internal_mutable_llm_agent_team_run_filter();
+  public:
+  void unsafe_arena_set_allocated_llm_agent_team_run_filter(
+      ::ondewo::nlu::LlmAgentTeamRunFilter* llm_agent_team_run_filter);
+  ::ondewo::nlu::LlmAgentTeamRunFilter* unsafe_arena_release_llm_agent_team_run_filter();
+
+  // .google.protobuf.FieldMask field_mask = 4;
+  bool has_field_mask() const;
+  private:
+  bool _internal_has_field_mask() const;
+  public:
+  void clear_field_mask();
+  const ::PROTOBUF_NAMESPACE_ID::FieldMask& field_mask() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::FieldMask* release_field_mask();
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* mutable_field_mask();
+  void set_allocated_field_mask(::PROTOBUF_NAMESPACE_ID::FieldMask* field_mask);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::FieldMask& _internal_field_mask() const;
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* _internal_mutable_field_mask();
+  public:
+  void unsafe_arena_set_allocated_field_mask(
+      ::PROTOBUF_NAMESPACE_ID::FieldMask* field_mask);
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* unsafe_arena_release_field_mask();
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.ListLlmAgentTeamRunsRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr parent_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr page_token_;
+    ::ondewo::nlu::LlmAgentTeamRunFilter* llm_agent_team_run_filter_;
+    ::PROTOBUF_NAMESPACE_ID::FieldMask* field_mask_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ListLlmAgentTeamRunsResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.ListLlmAgentTeamRunsResponse) */ {
+ public:
+  inline ListLlmAgentTeamRunsResponse() : ListLlmAgentTeamRunsResponse(nullptr) {}
+  ~ListLlmAgentTeamRunsResponse() override;
+  explicit PROTOBUF_CONSTEXPR ListLlmAgentTeamRunsResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ListLlmAgentTeamRunsResponse(const ListLlmAgentTeamRunsResponse& from);
+  ListLlmAgentTeamRunsResponse(ListLlmAgentTeamRunsResponse&& from) noexcept
+    : ListLlmAgentTeamRunsResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline ListLlmAgentTeamRunsResponse& operator=(const ListLlmAgentTeamRunsResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ListLlmAgentTeamRunsResponse& operator=(ListLlmAgentTeamRunsResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ListLlmAgentTeamRunsResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ListLlmAgentTeamRunsResponse* internal_default_instance() {
+    return reinterpret_cast<const ListLlmAgentTeamRunsResponse*>(
+               &_ListLlmAgentTeamRunsResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    151;
+
+  friend void swap(ListLlmAgentTeamRunsResponse& a, ListLlmAgentTeamRunsResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ListLlmAgentTeamRunsResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ListLlmAgentTeamRunsResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ListLlmAgentTeamRunsResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ListLlmAgentTeamRunsResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ListLlmAgentTeamRunsResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ListLlmAgentTeamRunsResponse& from) {
+    ListLlmAgentTeamRunsResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ListLlmAgentTeamRunsResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.ListLlmAgentTeamRunsResponse";
+  }
+  protected:
+  explicit ListLlmAgentTeamRunsResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kLlmAgentTeamRunsFieldNumber = 1,
+    kNextPageTokenFieldNumber = 2,
+  };
+  // repeated .ondewo.nlu.LlmAgentTeamRun llm_agent_team_runs = 1;
+  int llm_agent_team_runs_size() const;
+  private:
+  int _internal_llm_agent_team_runs_size() const;
+  public:
+  void clear_llm_agent_team_runs();
+  ::ondewo::nlu::LlmAgentTeamRun* mutable_llm_agent_team_runs(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentTeamRun >*
+      mutable_llm_agent_team_runs();
+  private:
+  const ::ondewo::nlu::LlmAgentTeamRun& _internal_llm_agent_team_runs(int index) const;
+  ::ondewo::nlu::LlmAgentTeamRun* _internal_add_llm_agent_team_runs();
+  public:
+  const ::ondewo::nlu::LlmAgentTeamRun& llm_agent_team_runs(int index) const;
+  ::ondewo::nlu::LlmAgentTeamRun* add_llm_agent_team_runs();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentTeamRun >&
+      llm_agent_team_runs() const;
+
+  // string next_page_token = 2;
+  void clear_next_page_token();
+  const std::string& next_page_token() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_next_page_token(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_next_page_token();
+  PROTOBUF_NODISCARD std::string* release_next_page_token();
+  void set_allocated_next_page_token(std::string* next_page_token);
+  private:
+  const std::string& _internal_next_page_token() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_next_page_token(const std::string& value);
+  std::string* _internal_mutable_next_page_token();
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.ListLlmAgentTeamRunsResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentTeamRun > llm_agent_team_runs_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr next_page_token_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class GetLlmAgentTeamConfigSnapshotRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest) */ {
+ public:
+  inline GetLlmAgentTeamConfigSnapshotRequest() : GetLlmAgentTeamConfigSnapshotRequest(nullptr) {}
+  ~GetLlmAgentTeamConfigSnapshotRequest() override;
+  explicit PROTOBUF_CONSTEXPR GetLlmAgentTeamConfigSnapshotRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  GetLlmAgentTeamConfigSnapshotRequest(const GetLlmAgentTeamConfigSnapshotRequest& from);
+  GetLlmAgentTeamConfigSnapshotRequest(GetLlmAgentTeamConfigSnapshotRequest&& from) noexcept
+    : GetLlmAgentTeamConfigSnapshotRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline GetLlmAgentTeamConfigSnapshotRequest& operator=(const GetLlmAgentTeamConfigSnapshotRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline GetLlmAgentTeamConfigSnapshotRequest& operator=(GetLlmAgentTeamConfigSnapshotRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const GetLlmAgentTeamConfigSnapshotRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const GetLlmAgentTeamConfigSnapshotRequest* internal_default_instance() {
+    return reinterpret_cast<const GetLlmAgentTeamConfigSnapshotRequest*>(
+               &_GetLlmAgentTeamConfigSnapshotRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    152;
+
+  friend void swap(GetLlmAgentTeamConfigSnapshotRequest& a, GetLlmAgentTeamConfigSnapshotRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(GetLlmAgentTeamConfigSnapshotRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(GetLlmAgentTeamConfigSnapshotRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  GetLlmAgentTeamConfigSnapshotRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<GetLlmAgentTeamConfigSnapshotRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const GetLlmAgentTeamConfigSnapshotRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const GetLlmAgentTeamConfigSnapshotRequest& from) {
+    GetLlmAgentTeamConfigSnapshotRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(GetLlmAgentTeamConfigSnapshotRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest";
+  }
+  protected:
+  explicit GetLlmAgentTeamConfigSnapshotRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kParentFieldNumber = 1,
+    kConfigHashFieldNumber = 2,
+  };
+  // string parent = 1;
+  void clear_parent();
+  const std::string& parent() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_parent(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_parent();
+  PROTOBUF_NODISCARD std::string* release_parent();
+  void set_allocated_parent(std::string* parent);
+  private:
+  const std::string& _internal_parent() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_parent(const std::string& value);
+  std::string* _internal_mutable_parent();
+  public:
+
+  // string config_hash = 2;
+  void clear_config_hash();
+  const std::string& config_hash() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_config_hash(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_config_hash();
+  PROTOBUF_NODISCARD std::string* release_config_hash();
+  void set_allocated_config_hash(std::string* config_hash);
+  private:
+  const std::string& _internal_config_hash() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_config_hash(const std::string& value);
+  std::string* _internal_mutable_config_hash();
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr parent_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr config_hash_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class LlmAgentTeamConfigSnapshot final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.LlmAgentTeamConfigSnapshot) */ {
+ public:
+  inline LlmAgentTeamConfigSnapshot() : LlmAgentTeamConfigSnapshot(nullptr) {}
+  ~LlmAgentTeamConfigSnapshot() override;
+  explicit PROTOBUF_CONSTEXPR LlmAgentTeamConfigSnapshot(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  LlmAgentTeamConfigSnapshot(const LlmAgentTeamConfigSnapshot& from);
+  LlmAgentTeamConfigSnapshot(LlmAgentTeamConfigSnapshot&& from) noexcept
+    : LlmAgentTeamConfigSnapshot() {
+    *this = ::std::move(from);
+  }
+
+  inline LlmAgentTeamConfigSnapshot& operator=(const LlmAgentTeamConfigSnapshot& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline LlmAgentTeamConfigSnapshot& operator=(LlmAgentTeamConfigSnapshot&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const LlmAgentTeamConfigSnapshot& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const LlmAgentTeamConfigSnapshot* internal_default_instance() {
+    return reinterpret_cast<const LlmAgentTeamConfigSnapshot*>(
+               &_LlmAgentTeamConfigSnapshot_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    153;
+
+  friend void swap(LlmAgentTeamConfigSnapshot& a, LlmAgentTeamConfigSnapshot& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(LlmAgentTeamConfigSnapshot* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(LlmAgentTeamConfigSnapshot* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  LlmAgentTeamConfigSnapshot* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<LlmAgentTeamConfigSnapshot>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const LlmAgentTeamConfigSnapshot& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const LlmAgentTeamConfigSnapshot& from) {
+    LlmAgentTeamConfigSnapshot::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(LlmAgentTeamConfigSnapshot* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.LlmAgentTeamConfigSnapshot";
+  }
+  protected:
+  explicit LlmAgentTeamConfigSnapshot(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kLlmAgentTeamConfigSnapshotConfigHashFieldNumber = 1,
+    kLlmAgentTeamConfigSnapshotCcaiServiceNameFieldNumber = 2,
+    kLlmAgentTeamConfigSnapshotCcaiServiceConfigFieldNumber = 3,
+    kCreatedAtFieldNumber = 4,
+  };
+  // string llm_agent_team_config_snapshot_config_hash = 1;
+  void clear_llm_agent_team_config_snapshot_config_hash();
+  const std::string& llm_agent_team_config_snapshot_config_hash() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_config_snapshot_config_hash(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_config_snapshot_config_hash();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_config_snapshot_config_hash();
+  void set_allocated_llm_agent_team_config_snapshot_config_hash(std::string* llm_agent_team_config_snapshot_config_hash);
+  private:
+  const std::string& _internal_llm_agent_team_config_snapshot_config_hash() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_config_snapshot_config_hash(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_config_snapshot_config_hash();
+  public:
+
+  // string llm_agent_team_config_snapshot_ccai_service_name = 2;
+  void clear_llm_agent_team_config_snapshot_ccai_service_name();
+  const std::string& llm_agent_team_config_snapshot_ccai_service_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_llm_agent_team_config_snapshot_ccai_service_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_llm_agent_team_config_snapshot_ccai_service_name();
+  PROTOBUF_NODISCARD std::string* release_llm_agent_team_config_snapshot_ccai_service_name();
+  void set_allocated_llm_agent_team_config_snapshot_ccai_service_name(std::string* llm_agent_team_config_snapshot_ccai_service_name);
+  private:
+  const std::string& _internal_llm_agent_team_config_snapshot_ccai_service_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_llm_agent_team_config_snapshot_ccai_service_name(const std::string& value);
+  std::string* _internal_mutable_llm_agent_team_config_snapshot_ccai_service_name();
+  public:
+
+  // .google.protobuf.Struct llm_agent_team_config_snapshot_ccai_service_config = 3;
+  bool has_llm_agent_team_config_snapshot_ccai_service_config() const;
+  private:
+  bool _internal_has_llm_agent_team_config_snapshot_ccai_service_config() const;
+  public:
+  void clear_llm_agent_team_config_snapshot_ccai_service_config();
+  const ::PROTOBUF_NAMESPACE_ID::Struct& llm_agent_team_config_snapshot_ccai_service_config() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Struct* release_llm_agent_team_config_snapshot_ccai_service_config();
+  ::PROTOBUF_NAMESPACE_ID::Struct* mutable_llm_agent_team_config_snapshot_ccai_service_config();
+  void set_allocated_llm_agent_team_config_snapshot_ccai_service_config(::PROTOBUF_NAMESPACE_ID::Struct* llm_agent_team_config_snapshot_ccai_service_config);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Struct& _internal_llm_agent_team_config_snapshot_ccai_service_config() const;
+  ::PROTOBUF_NAMESPACE_ID::Struct* _internal_mutable_llm_agent_team_config_snapshot_ccai_service_config();
+  public:
+  void unsafe_arena_set_allocated_llm_agent_team_config_snapshot_ccai_service_config(
+      ::PROTOBUF_NAMESPACE_ID::Struct* llm_agent_team_config_snapshot_ccai_service_config);
+  ::PROTOBUF_NAMESPACE_ID::Struct* unsafe_arena_release_llm_agent_team_config_snapshot_ccai_service_config();
+
+  // .google.protobuf.Timestamp created_at = 4;
+  bool has_created_at() const;
+  private:
+  bool _internal_has_created_at() const;
+  public:
+  void clear_created_at();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_at() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_created_at();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_created_at();
+  void set_allocated_created_at(::PROTOBUF_NAMESPACE_ID::Timestamp* created_at);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_created_at() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_created_at();
+  public:
+  void unsafe_arena_set_allocated_created_at(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_created_at();
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.LlmAgentTeamConfigSnapshot)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_config_snapshot_config_hash_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr llm_agent_team_config_snapshot_ccai_service_name_;
+    ::PROTOBUF_NAMESPACE_ID::Struct* llm_agent_team_config_snapshot_ccai_service_config_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
 // ===================================================================
 
 
@@ -46238,6 +47698,46 @@ inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmBaseUr
 LlmTelemetryReport::base_urls_used() const {
   // @@protoc_insertion_point(field_list:ondewo.nlu.LlmTelemetryReport.base_urls_used)
   return _impl_.base_urls_used_;
+}
+
+// repeated .ondewo.nlu.LlmAgentNodeEvent llm_agent_node_events = 22;
+inline int LlmTelemetryReport::_internal_llm_agent_node_events_size() const {
+  return _impl_.llm_agent_node_events_.size();
+}
+inline int LlmTelemetryReport::llm_agent_node_events_size() const {
+  return _internal_llm_agent_node_events_size();
+}
+inline void LlmTelemetryReport::clear_llm_agent_node_events() {
+  _impl_.llm_agent_node_events_.Clear();
+}
+inline ::ondewo::nlu::LlmAgentNodeEvent* LlmTelemetryReport::mutable_llm_agent_node_events(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmTelemetryReport.llm_agent_node_events)
+  return _impl_.llm_agent_node_events_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentNodeEvent >*
+LlmTelemetryReport::mutable_llm_agent_node_events() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.LlmTelemetryReport.llm_agent_node_events)
+  return &_impl_.llm_agent_node_events_;
+}
+inline const ::ondewo::nlu::LlmAgentNodeEvent& LlmTelemetryReport::_internal_llm_agent_node_events(int index) const {
+  return _impl_.llm_agent_node_events_.Get(index);
+}
+inline const ::ondewo::nlu::LlmAgentNodeEvent& LlmTelemetryReport::llm_agent_node_events(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmTelemetryReport.llm_agent_node_events)
+  return _internal_llm_agent_node_events(index);
+}
+inline ::ondewo::nlu::LlmAgentNodeEvent* LlmTelemetryReport::_internal_add_llm_agent_node_events() {
+  return _impl_.llm_agent_node_events_.Add();
+}
+inline ::ondewo::nlu::LlmAgentNodeEvent* LlmTelemetryReport::add_llm_agent_node_events() {
+  ::ondewo::nlu::LlmAgentNodeEvent* _add = _internal_add_llm_agent_node_events();
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmTelemetryReport.llm_agent_node_events)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentNodeEvent >&
+LlmTelemetryReport::llm_agent_node_events() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.LlmTelemetryReport.llm_agent_node_events)
+  return _impl_.llm_agent_node_events_;
 }
 
 // -------------------------------------------------------------------
@@ -77702,9 +79202,1898 @@ inline void GetAudioFileOfSessionRequest::set_allocated_field_mask(::PROTOBUF_NA
   // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.GetAudioFileOfSessionRequest.field_mask)
 }
 
+// -------------------------------------------------------------------
+
+// LlmAgentTeamRun
+
+// string name = 1;
+inline void LlmAgentTeamRun::clear_name() {
+  _impl_.name_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::name() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.name)
+  return _internal_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.name)
+}
+inline std::string* LlmAgentTeamRun::mutable_name() {
+  std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.name)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_name() const {
+  return _impl_.name_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_name(const std::string& value) {
+  
+  _impl_.name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_name() {
+  
+  return _impl_.name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_name() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.name)
+  return _impl_.name_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_name(std::string* name) {
+  if (name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.name_.SetAllocated(name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.name)
+}
+
+// string llm_agent_team_run_session_id = 2;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_session_id() {
+  _impl_.llm_agent_team_run_session_id_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_session_id() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_id)
+  return _internal_llm_agent_team_run_session_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_session_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_session_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_id)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_session_id() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_session_id();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_id)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_session_id() const {
+  return _impl_.llm_agent_team_run_session_id_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_session_id(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_session_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_session_id() {
+  
+  return _impl_.llm_agent_team_run_session_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_session_id() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_id)
+  return _impl_.llm_agent_team_run_session_id_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_session_id(std::string* llm_agent_team_run_session_id) {
+  if (llm_agent_team_run_session_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_session_id_.SetAllocated(llm_agent_team_run_session_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_session_id_.IsDefault()) {
+    _impl_.llm_agent_team_run_session_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_id)
+}
+
+// string llm_agent_team_run_session_step_id = 3;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_session_step_id() {
+  _impl_.llm_agent_team_run_session_step_id_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_session_step_id() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_step_id)
+  return _internal_llm_agent_team_run_session_step_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_session_step_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_session_step_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_step_id)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_session_step_id() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_session_step_id();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_step_id)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_session_step_id() const {
+  return _impl_.llm_agent_team_run_session_step_id_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_session_step_id(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_session_step_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_session_step_id() {
+  
+  return _impl_.llm_agent_team_run_session_step_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_session_step_id() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_step_id)
+  return _impl_.llm_agent_team_run_session_step_id_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_session_step_id(std::string* llm_agent_team_run_session_step_id) {
+  if (llm_agent_team_run_session_step_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_session_step_id_.SetAllocated(llm_agent_team_run_session_step_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_session_step_id_.IsDefault()) {
+    _impl_.llm_agent_team_run_session_step_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_session_step_id)
+}
+
+// string llm_agent_team_run_ccai_service_name = 4;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_ccai_service_name() {
+  _impl_.llm_agent_team_run_ccai_service_name_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_ccai_service_name() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_name)
+  return _internal_llm_agent_team_run_ccai_service_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_ccai_service_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_ccai_service_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_name)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_ccai_service_name() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_ccai_service_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_name)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_ccai_service_name() const {
+  return _impl_.llm_agent_team_run_ccai_service_name_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_ccai_service_name(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_ccai_service_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_ccai_service_name() {
+  
+  return _impl_.llm_agent_team_run_ccai_service_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_ccai_service_name() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_name)
+  return _impl_.llm_agent_team_run_ccai_service_name_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_ccai_service_name(std::string* llm_agent_team_run_ccai_service_name) {
+  if (llm_agent_team_run_ccai_service_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_ccai_service_name_.SetAllocated(llm_agent_team_run_ccai_service_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_ccai_service_name_.IsDefault()) {
+    _impl_.llm_agent_team_run_ccai_service_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_name)
+}
+
+// string llm_agent_team_run_ccai_service_display_name = 5;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_ccai_service_display_name() {
+  _impl_.llm_agent_team_run_ccai_service_display_name_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_ccai_service_display_name() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_display_name)
+  return _internal_llm_agent_team_run_ccai_service_display_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_ccai_service_display_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_ccai_service_display_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_display_name)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_ccai_service_display_name() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_ccai_service_display_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_display_name)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_ccai_service_display_name() const {
+  return _impl_.llm_agent_team_run_ccai_service_display_name_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_ccai_service_display_name(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_ccai_service_display_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_ccai_service_display_name() {
+  
+  return _impl_.llm_agent_team_run_ccai_service_display_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_ccai_service_display_name() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_display_name)
+  return _impl_.llm_agent_team_run_ccai_service_display_name_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_ccai_service_display_name(std::string* llm_agent_team_run_ccai_service_display_name) {
+  if (llm_agent_team_run_ccai_service_display_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_ccai_service_display_name_.SetAllocated(llm_agent_team_run_ccai_service_display_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_ccai_service_display_name_.IsDefault()) {
+    _impl_.llm_agent_team_run_ccai_service_display_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_ccai_service_display_name)
+}
+
+// string llm_agent_team_run_language_code = 6;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_language_code() {
+  _impl_.llm_agent_team_run_language_code_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_language_code() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_language_code)
+  return _internal_llm_agent_team_run_language_code();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_language_code(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_language_code_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_language_code)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_language_code() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_language_code();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_language_code)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_language_code() const {
+  return _impl_.llm_agent_team_run_language_code_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_language_code(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_language_code_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_language_code() {
+  
+  return _impl_.llm_agent_team_run_language_code_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_language_code() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_language_code)
+  return _impl_.llm_agent_team_run_language_code_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_language_code(std::string* llm_agent_team_run_language_code) {
+  if (llm_agent_team_run_language_code != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_language_code_.SetAllocated(llm_agent_team_run_language_code, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_language_code_.IsDefault()) {
+    _impl_.llm_agent_team_run_language_code_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_language_code)
+}
+
+// .google.protobuf.Timestamp llm_agent_team_run_start_time = 7;
+inline bool LlmAgentTeamRun::_internal_has_llm_agent_team_run_start_time() const {
+  return this != internal_default_instance() && _impl_.llm_agent_team_run_start_time_ != nullptr;
+}
+inline bool LlmAgentTeamRun::has_llm_agent_team_run_start_time() const {
+  return _internal_has_llm_agent_team_run_start_time();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRun::_internal_llm_agent_team_run_start_time() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.llm_agent_team_run_start_time_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRun::llm_agent_team_run_start_time() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_start_time)
+  return _internal_llm_agent_team_run_start_time();
+}
+inline void LlmAgentTeamRun::unsafe_arena_set_allocated_llm_agent_team_run_start_time(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* llm_agent_team_run_start_time) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.llm_agent_team_run_start_time_);
+  }
+  _impl_.llm_agent_team_run_start_time_ = llm_agent_team_run_start_time;
+  if (llm_agent_team_run_start_time) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_start_time)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::release_llm_agent_team_run_start_time() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.llm_agent_team_run_start_time_;
+  _impl_.llm_agent_team_run_start_time_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::unsafe_arena_release_llm_agent_team_run_start_time() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_start_time)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.llm_agent_team_run_start_time_;
+  _impl_.llm_agent_team_run_start_time_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_start_time() {
+  
+  if (_impl_.llm_agent_team_run_start_time_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.llm_agent_team_run_start_time_ = p;
+  }
+  return _impl_.llm_agent_team_run_start_time_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::mutable_llm_agent_team_run_start_time() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_llm_agent_team_run_start_time();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_start_time)
+  return _msg;
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_start_time(::PROTOBUF_NAMESPACE_ID::Timestamp* llm_agent_team_run_start_time) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.llm_agent_team_run_start_time_);
+  }
+  if (llm_agent_team_run_start_time) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(llm_agent_team_run_start_time));
+    if (message_arena != submessage_arena) {
+      llm_agent_team_run_start_time = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, llm_agent_team_run_start_time, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_start_time_ = llm_agent_team_run_start_time;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_start_time)
+}
+
+// float llm_agent_team_run_duration_in_s = 8;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_duration_in_s() {
+  _impl_.llm_agent_team_run_duration_in_s_ = 0;
+}
+inline float LlmAgentTeamRun::_internal_llm_agent_team_run_duration_in_s() const {
+  return _impl_.llm_agent_team_run_duration_in_s_;
+}
+inline float LlmAgentTeamRun::llm_agent_team_run_duration_in_s() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_duration_in_s)
+  return _internal_llm_agent_team_run_duration_in_s();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_duration_in_s(float value) {
+  
+  _impl_.llm_agent_team_run_duration_in_s_ = value;
+}
+inline void LlmAgentTeamRun::set_llm_agent_team_run_duration_in_s(float value) {
+  _internal_set_llm_agent_team_run_duration_in_s(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_duration_in_s)
+}
+
+// .ondewo.nlu.LlmAgentTeamRunStatus llm_agent_team_run_status = 9;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_status() {
+  _impl_.llm_agent_team_run_status_ = 0;
+}
+inline ::ondewo::nlu::LlmAgentTeamRunStatus LlmAgentTeamRun::_internal_llm_agent_team_run_status() const {
+  return static_cast< ::ondewo::nlu::LlmAgentTeamRunStatus >(_impl_.llm_agent_team_run_status_);
+}
+inline ::ondewo::nlu::LlmAgentTeamRunStatus LlmAgentTeamRun::llm_agent_team_run_status() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_status)
+  return _internal_llm_agent_team_run_status();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_status(::ondewo::nlu::LlmAgentTeamRunStatus value) {
+  
+  _impl_.llm_agent_team_run_status_ = value;
+}
+inline void LlmAgentTeamRun::set_llm_agent_team_run_status(::ondewo::nlu::LlmAgentTeamRunStatus value) {
+  _internal_set_llm_agent_team_run_status(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_status)
+}
+
+// int32 llm_agent_team_run_node_run_count = 10;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_node_run_count() {
+  _impl_.llm_agent_team_run_node_run_count_ = 0;
+}
+inline int32_t LlmAgentTeamRun::_internal_llm_agent_team_run_node_run_count() const {
+  return _impl_.llm_agent_team_run_node_run_count_;
+}
+inline int32_t LlmAgentTeamRun::llm_agent_team_run_node_run_count() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_node_run_count)
+  return _internal_llm_agent_team_run_node_run_count();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_node_run_count(int32_t value) {
+  
+  _impl_.llm_agent_team_run_node_run_count_ = value;
+}
+inline void LlmAgentTeamRun::set_llm_agent_team_run_node_run_count(int32_t value) {
+  _internal_set_llm_agent_team_run_node_run_count(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_node_run_count)
+}
+
+// string llm_agent_team_run_user_query_text = 11;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_user_query_text() {
+  _impl_.llm_agent_team_run_user_query_text_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_user_query_text() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_user_query_text)
+  return _internal_llm_agent_team_run_user_query_text();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_user_query_text(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_user_query_text_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_user_query_text)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_user_query_text() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_user_query_text();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_user_query_text)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_user_query_text() const {
+  return _impl_.llm_agent_team_run_user_query_text_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_user_query_text(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_user_query_text_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_user_query_text() {
+  
+  return _impl_.llm_agent_team_run_user_query_text_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_user_query_text() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_user_query_text)
+  return _impl_.llm_agent_team_run_user_query_text_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_user_query_text(std::string* llm_agent_team_run_user_query_text) {
+  if (llm_agent_team_run_user_query_text != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_user_query_text_.SetAllocated(llm_agent_team_run_user_query_text, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_user_query_text_.IsDefault()) {
+    _impl_.llm_agent_team_run_user_query_text_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_user_query_text)
+}
+
+// string llm_agent_team_run_config_hash = 12;
+inline void LlmAgentTeamRun::clear_llm_agent_team_run_config_hash() {
+  _impl_.llm_agent_team_run_config_hash_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::llm_agent_team_run_config_hash() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_config_hash)
+  return _internal_llm_agent_team_run_config_hash();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_llm_agent_team_run_config_hash(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_run_config_hash_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_config_hash)
+}
+inline std::string* LlmAgentTeamRun::mutable_llm_agent_team_run_config_hash() {
+  std::string* _s = _internal_mutable_llm_agent_team_run_config_hash();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_config_hash)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_llm_agent_team_run_config_hash() const {
+  return _impl_.llm_agent_team_run_config_hash_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_llm_agent_team_run_config_hash(const std::string& value) {
+  
+  _impl_.llm_agent_team_run_config_hash_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_llm_agent_team_run_config_hash() {
+  
+  return _impl_.llm_agent_team_run_config_hash_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_llm_agent_team_run_config_hash() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_config_hash)
+  return _impl_.llm_agent_team_run_config_hash_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_llm_agent_team_run_config_hash(std::string* llm_agent_team_run_config_hash) {
+  if (llm_agent_team_run_config_hash != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_config_hash_.SetAllocated(llm_agent_team_run_config_hash, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_run_config_hash_.IsDefault()) {
+    _impl_.llm_agent_team_run_config_hash_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.llm_agent_team_run_config_hash)
+}
+
+// .google.protobuf.Timestamp created_at = 13;
+inline bool LlmAgentTeamRun::_internal_has_created_at() const {
+  return this != internal_default_instance() && _impl_.created_at_ != nullptr;
+}
+inline bool LlmAgentTeamRun::has_created_at() const {
+  return _internal_has_created_at();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRun::_internal_created_at() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.created_at_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRun::created_at() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.created_at)
+  return _internal_created_at();
+}
+inline void LlmAgentTeamRun::unsafe_arena_set_allocated_created_at(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.created_at_);
+  }
+  _impl_.created_at_ = created_at;
+  if (created_at) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamRun.created_at)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::release_created_at() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.created_at_;
+  _impl_.created_at_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::unsafe_arena_release_created_at() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.created_at)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.created_at_;
+  _impl_.created_at_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::_internal_mutable_created_at() {
+  
+  if (_impl_.created_at_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.created_at_ = p;
+  }
+  return _impl_.created_at_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRun::mutable_created_at() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_created_at();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.created_at)
+  return _msg;
+}
+inline void LlmAgentTeamRun::set_allocated_created_at(::PROTOBUF_NAMESPACE_ID::Timestamp* created_at) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.created_at_);
+  }
+  if (created_at) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(created_at));
+    if (message_arena != submessage_arena) {
+      created_at = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, created_at, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.created_at_ = created_at;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.created_at)
+}
+
+// string created_by = 14;
+inline void LlmAgentTeamRun::clear_created_by() {
+  _impl_.created_by_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamRun::created_by() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRun.created_by)
+  return _internal_created_by();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamRun::set_created_by(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.created_by_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRun.created_by)
+}
+inline std::string* LlmAgentTeamRun::mutable_created_by() {
+  std::string* _s = _internal_mutable_created_by();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRun.created_by)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRun::_internal_created_by() const {
+  return _impl_.created_by_.Get();
+}
+inline void LlmAgentTeamRun::_internal_set_created_by(const std::string& value) {
+  
+  _impl_.created_by_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::_internal_mutable_created_by() {
+  
+  return _impl_.created_by_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamRun::release_created_by() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRun.created_by)
+  return _impl_.created_by_.Release();
+}
+inline void LlmAgentTeamRun::set_allocated_created_by(std::string* created_by) {
+  if (created_by != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.created_by_.SetAllocated(created_by, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.created_by_.IsDefault()) {
+    _impl_.created_by_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRun.created_by)
+}
+
+// -------------------------------------------------------------------
+
+// LlmAgentTeamRunFilter
+
+// repeated string ccai_service_names = 1;
+inline int LlmAgentTeamRunFilter::_internal_ccai_service_names_size() const {
+  return _impl_.ccai_service_names_.size();
+}
+inline int LlmAgentTeamRunFilter::ccai_service_names_size() const {
+  return _internal_ccai_service_names_size();
+}
+inline void LlmAgentTeamRunFilter::clear_ccai_service_names() {
+  _impl_.ccai_service_names_.Clear();
+}
+inline std::string* LlmAgentTeamRunFilter::add_ccai_service_names() {
+  std::string* _s = _internal_add_ccai_service_names();
+  // @@protoc_insertion_point(field_add_mutable:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRunFilter::_internal_ccai_service_names(int index) const {
+  return _impl_.ccai_service_names_.Get(index);
+}
+inline const std::string& LlmAgentTeamRunFilter::ccai_service_names(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+  return _internal_ccai_service_names(index);
+}
+inline std::string* LlmAgentTeamRunFilter::mutable_ccai_service_names(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+  return _impl_.ccai_service_names_.Mutable(index);
+}
+inline void LlmAgentTeamRunFilter::set_ccai_service_names(int index, const std::string& value) {
+  _impl_.ccai_service_names_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::set_ccai_service_names(int index, std::string&& value) {
+  _impl_.ccai_service_names_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::set_ccai_service_names(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.ccai_service_names_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::set_ccai_service_names(int index, const char* value, size_t size) {
+  _impl_.ccai_service_names_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline std::string* LlmAgentTeamRunFilter::_internal_add_ccai_service_names() {
+  return _impl_.ccai_service_names_.Add();
+}
+inline void LlmAgentTeamRunFilter::add_ccai_service_names(const std::string& value) {
+  _impl_.ccai_service_names_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::add_ccai_service_names(std::string&& value) {
+  _impl_.ccai_service_names_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::add_ccai_service_names(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.ccai_service_names_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline void LlmAgentTeamRunFilter::add_ccai_service_names(const char* value, size_t size) {
+  _impl_.ccai_service_names_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+LlmAgentTeamRunFilter::ccai_service_names() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+  return _impl_.ccai_service_names_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+LlmAgentTeamRunFilter::mutable_ccai_service_names() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.LlmAgentTeamRunFilter.ccai_service_names)
+  return &_impl_.ccai_service_names_;
+}
+
+// repeated string session_ids = 2;
+inline int LlmAgentTeamRunFilter::_internal_session_ids_size() const {
+  return _impl_.session_ids_.size();
+}
+inline int LlmAgentTeamRunFilter::session_ids_size() const {
+  return _internal_session_ids_size();
+}
+inline void LlmAgentTeamRunFilter::clear_session_ids() {
+  _impl_.session_ids_.Clear();
+}
+inline std::string* LlmAgentTeamRunFilter::add_session_ids() {
+  std::string* _s = _internal_add_session_ids();
+  // @@protoc_insertion_point(field_add_mutable:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRunFilter::_internal_session_ids(int index) const {
+  return _impl_.session_ids_.Get(index);
+}
+inline const std::string& LlmAgentTeamRunFilter::session_ids(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+  return _internal_session_ids(index);
+}
+inline std::string* LlmAgentTeamRunFilter::mutable_session_ids(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+  return _impl_.session_ids_.Mutable(index);
+}
+inline void LlmAgentTeamRunFilter::set_session_ids(int index, const std::string& value) {
+  _impl_.session_ids_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::set_session_ids(int index, std::string&& value) {
+  _impl_.session_ids_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::set_session_ids(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.session_ids_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::set_session_ids(int index, const char* value, size_t size) {
+  _impl_.session_ids_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline std::string* LlmAgentTeamRunFilter::_internal_add_session_ids() {
+  return _impl_.session_ids_.Add();
+}
+inline void LlmAgentTeamRunFilter::add_session_ids(const std::string& value) {
+  _impl_.session_ids_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::add_session_ids(std::string&& value) {
+  _impl_.session_ids_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::add_session_ids(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.session_ids_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline void LlmAgentTeamRunFilter::add_session_ids(const char* value, size_t size) {
+  _impl_.session_ids_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+LlmAgentTeamRunFilter::session_ids() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+  return _impl_.session_ids_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+LlmAgentTeamRunFilter::mutable_session_ids() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.LlmAgentTeamRunFilter.session_ids)
+  return &_impl_.session_ids_;
+}
+
+// repeated .ondewo.nlu.LlmAgentTeamRunStatus statuses = 3;
+inline int LlmAgentTeamRunFilter::_internal_statuses_size() const {
+  return _impl_.statuses_.size();
+}
+inline int LlmAgentTeamRunFilter::statuses_size() const {
+  return _internal_statuses_size();
+}
+inline void LlmAgentTeamRunFilter::clear_statuses() {
+  _impl_.statuses_.Clear();
+}
+inline ::ondewo::nlu::LlmAgentTeamRunStatus LlmAgentTeamRunFilter::_internal_statuses(int index) const {
+  return static_cast< ::ondewo::nlu::LlmAgentTeamRunStatus >(_impl_.statuses_.Get(index));
+}
+inline ::ondewo::nlu::LlmAgentTeamRunStatus LlmAgentTeamRunFilter::statuses(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.statuses)
+  return _internal_statuses(index);
+}
+inline void LlmAgentTeamRunFilter::set_statuses(int index, ::ondewo::nlu::LlmAgentTeamRunStatus value) {
+  _impl_.statuses_.Set(index, value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.statuses)
+}
+inline void LlmAgentTeamRunFilter::_internal_add_statuses(::ondewo::nlu::LlmAgentTeamRunStatus value) {
+  _impl_.statuses_.Add(value);
+}
+inline void LlmAgentTeamRunFilter::add_statuses(::ondewo::nlu::LlmAgentTeamRunStatus value) {
+  _internal_add_statuses(value);
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.statuses)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>&
+LlmAgentTeamRunFilter::statuses() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.LlmAgentTeamRunFilter.statuses)
+  return _impl_.statuses_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>*
+LlmAgentTeamRunFilter::_internal_mutable_statuses() {
+  return &_impl_.statuses_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>*
+LlmAgentTeamRunFilter::mutable_statuses() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.LlmAgentTeamRunFilter.statuses)
+  return _internal_mutable_statuses();
+}
+
+// .google.protobuf.Timestamp earliest = 4;
+inline bool LlmAgentTeamRunFilter::_internal_has_earliest() const {
+  return this != internal_default_instance() && _impl_.earliest_ != nullptr;
+}
+inline bool LlmAgentTeamRunFilter::has_earliest() const {
+  return _internal_has_earliest();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRunFilter::_internal_earliest() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.earliest_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRunFilter::earliest() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.earliest)
+  return _internal_earliest();
+}
+inline void LlmAgentTeamRunFilter::unsafe_arena_set_allocated_earliest(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* earliest) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.earliest_);
+  }
+  _impl_.earliest_ = earliest;
+  if (earliest) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamRunFilter.earliest)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::release_earliest() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.earliest_;
+  _impl_.earliest_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::unsafe_arena_release_earliest() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRunFilter.earliest)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.earliest_;
+  _impl_.earliest_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::_internal_mutable_earliest() {
+  
+  if (_impl_.earliest_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.earliest_ = p;
+  }
+  return _impl_.earliest_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::mutable_earliest() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_earliest();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRunFilter.earliest)
+  return _msg;
+}
+inline void LlmAgentTeamRunFilter::set_allocated_earliest(::PROTOBUF_NAMESPACE_ID::Timestamp* earliest) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.earliest_);
+  }
+  if (earliest) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(earliest));
+    if (message_arena != submessage_arena) {
+      earliest = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, earliest, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.earliest_ = earliest;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRunFilter.earliest)
+}
+
+// .google.protobuf.Timestamp latest = 5;
+inline bool LlmAgentTeamRunFilter::_internal_has_latest() const {
+  return this != internal_default_instance() && _impl_.latest_ != nullptr;
+}
+inline bool LlmAgentTeamRunFilter::has_latest() const {
+  return _internal_has_latest();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRunFilter::_internal_latest() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.latest_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamRunFilter::latest() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.latest)
+  return _internal_latest();
+}
+inline void LlmAgentTeamRunFilter::unsafe_arena_set_allocated_latest(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* latest) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.latest_);
+  }
+  _impl_.latest_ = latest;
+  if (latest) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamRunFilter.latest)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::release_latest() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.latest_;
+  _impl_.latest_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::unsafe_arena_release_latest() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamRunFilter.latest)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.latest_;
+  _impl_.latest_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::_internal_mutable_latest() {
+  
+  if (_impl_.latest_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.latest_ = p;
+  }
+  return _impl_.latest_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamRunFilter::mutable_latest() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_latest();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRunFilter.latest)
+  return _msg;
+}
+inline void LlmAgentTeamRunFilter::set_allocated_latest(::PROTOBUF_NAMESPACE_ID::Timestamp* latest) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.latest_);
+  }
+  if (latest) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(latest));
+    if (message_arena != submessage_arena) {
+      latest = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, latest, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.latest_ = latest;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamRunFilter.latest)
+}
+
+// repeated string language_codes = 6;
+inline int LlmAgentTeamRunFilter::_internal_language_codes_size() const {
+  return _impl_.language_codes_.size();
+}
+inline int LlmAgentTeamRunFilter::language_codes_size() const {
+  return _internal_language_codes_size();
+}
+inline void LlmAgentTeamRunFilter::clear_language_codes() {
+  _impl_.language_codes_.Clear();
+}
+inline std::string* LlmAgentTeamRunFilter::add_language_codes() {
+  std::string* _s = _internal_add_language_codes();
+  // @@protoc_insertion_point(field_add_mutable:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+  return _s;
+}
+inline const std::string& LlmAgentTeamRunFilter::_internal_language_codes(int index) const {
+  return _impl_.language_codes_.Get(index);
+}
+inline const std::string& LlmAgentTeamRunFilter::language_codes(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+  return _internal_language_codes(index);
+}
+inline std::string* LlmAgentTeamRunFilter::mutable_language_codes(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+  return _impl_.language_codes_.Mutable(index);
+}
+inline void LlmAgentTeamRunFilter::set_language_codes(int index, const std::string& value) {
+  _impl_.language_codes_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::set_language_codes(int index, std::string&& value) {
+  _impl_.language_codes_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::set_language_codes(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.language_codes_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::set_language_codes(int index, const char* value, size_t size) {
+  _impl_.language_codes_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline std::string* LlmAgentTeamRunFilter::_internal_add_language_codes() {
+  return _impl_.language_codes_.Add();
+}
+inline void LlmAgentTeamRunFilter::add_language_codes(const std::string& value) {
+  _impl_.language_codes_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::add_language_codes(std::string&& value) {
+  _impl_.language_codes_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::add_language_codes(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.language_codes_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline void LlmAgentTeamRunFilter::add_language_codes(const char* value, size_t size) {
+  _impl_.language_codes_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+LlmAgentTeamRunFilter::language_codes() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+  return _impl_.language_codes_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+LlmAgentTeamRunFilter::mutable_language_codes() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.LlmAgentTeamRunFilter.language_codes)
+  return &_impl_.language_codes_;
+}
+
+// -------------------------------------------------------------------
+
+// ListLlmAgentTeamRunsRequest
+
+// string parent = 1;
+inline void ListLlmAgentTeamRunsRequest::clear_parent() {
+  _impl_.parent_.ClearToEmpty();
+}
+inline const std::string& ListLlmAgentTeamRunsRequest::parent() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsRequest.parent)
+  return _internal_parent();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ListLlmAgentTeamRunsRequest::set_parent(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.parent_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.ListLlmAgentTeamRunsRequest.parent)
+}
+inline std::string* ListLlmAgentTeamRunsRequest::mutable_parent() {
+  std::string* _s = _internal_mutable_parent();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsRequest.parent)
+  return _s;
+}
+inline const std::string& ListLlmAgentTeamRunsRequest::_internal_parent() const {
+  return _impl_.parent_.Get();
+}
+inline void ListLlmAgentTeamRunsRequest::_internal_set_parent(const std::string& value) {
+  
+  _impl_.parent_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsRequest::_internal_mutable_parent() {
+  
+  return _impl_.parent_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsRequest::release_parent() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.ListLlmAgentTeamRunsRequest.parent)
+  return _impl_.parent_.Release();
+}
+inline void ListLlmAgentTeamRunsRequest::set_allocated_parent(std::string* parent) {
+  if (parent != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.parent_.SetAllocated(parent, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.parent_.IsDefault()) {
+    _impl_.parent_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.parent)
+}
+
+// .ondewo.nlu.LlmAgentTeamRunFilter llm_agent_team_run_filter = 2;
+inline bool ListLlmAgentTeamRunsRequest::_internal_has_llm_agent_team_run_filter() const {
+  return this != internal_default_instance() && _impl_.llm_agent_team_run_filter_ != nullptr;
+}
+inline bool ListLlmAgentTeamRunsRequest::has_llm_agent_team_run_filter() const {
+  return _internal_has_llm_agent_team_run_filter();
+}
+inline void ListLlmAgentTeamRunsRequest::clear_llm_agent_team_run_filter() {
+  if (GetArenaForAllocation() == nullptr && _impl_.llm_agent_team_run_filter_ != nullptr) {
+    delete _impl_.llm_agent_team_run_filter_;
+  }
+  _impl_.llm_agent_team_run_filter_ = nullptr;
+}
+inline const ::ondewo::nlu::LlmAgentTeamRunFilter& ListLlmAgentTeamRunsRequest::_internal_llm_agent_team_run_filter() const {
+  const ::ondewo::nlu::LlmAgentTeamRunFilter* p = _impl_.llm_agent_team_run_filter_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::nlu::LlmAgentTeamRunFilter&>(
+      ::ondewo::nlu::_LlmAgentTeamRunFilter_default_instance_);
+}
+inline const ::ondewo::nlu::LlmAgentTeamRunFilter& ListLlmAgentTeamRunsRequest::llm_agent_team_run_filter() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsRequest.llm_agent_team_run_filter)
+  return _internal_llm_agent_team_run_filter();
+}
+inline void ListLlmAgentTeamRunsRequest::unsafe_arena_set_allocated_llm_agent_team_run_filter(
+    ::ondewo::nlu::LlmAgentTeamRunFilter* llm_agent_team_run_filter) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.llm_agent_team_run_filter_);
+  }
+  _impl_.llm_agent_team_run_filter_ = llm_agent_team_run_filter;
+  if (llm_agent_team_run_filter) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.llm_agent_team_run_filter)
+}
+inline ::ondewo::nlu::LlmAgentTeamRunFilter* ListLlmAgentTeamRunsRequest::release_llm_agent_team_run_filter() {
+  
+  ::ondewo::nlu::LlmAgentTeamRunFilter* temp = _impl_.llm_agent_team_run_filter_;
+  _impl_.llm_agent_team_run_filter_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::nlu::LlmAgentTeamRunFilter* ListLlmAgentTeamRunsRequest::unsafe_arena_release_llm_agent_team_run_filter() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.ListLlmAgentTeamRunsRequest.llm_agent_team_run_filter)
+  
+  ::ondewo::nlu::LlmAgentTeamRunFilter* temp = _impl_.llm_agent_team_run_filter_;
+  _impl_.llm_agent_team_run_filter_ = nullptr;
+  return temp;
+}
+inline ::ondewo::nlu::LlmAgentTeamRunFilter* ListLlmAgentTeamRunsRequest::_internal_mutable_llm_agent_team_run_filter() {
+  
+  if (_impl_.llm_agent_team_run_filter_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::nlu::LlmAgentTeamRunFilter>(GetArenaForAllocation());
+    _impl_.llm_agent_team_run_filter_ = p;
+  }
+  return _impl_.llm_agent_team_run_filter_;
+}
+inline ::ondewo::nlu::LlmAgentTeamRunFilter* ListLlmAgentTeamRunsRequest::mutable_llm_agent_team_run_filter() {
+  ::ondewo::nlu::LlmAgentTeamRunFilter* _msg = _internal_mutable_llm_agent_team_run_filter();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsRequest.llm_agent_team_run_filter)
+  return _msg;
+}
+inline void ListLlmAgentTeamRunsRequest::set_allocated_llm_agent_team_run_filter(::ondewo::nlu::LlmAgentTeamRunFilter* llm_agent_team_run_filter) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.llm_agent_team_run_filter_;
+  }
+  if (llm_agent_team_run_filter) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(llm_agent_team_run_filter);
+    if (message_arena != submessage_arena) {
+      llm_agent_team_run_filter = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, llm_agent_team_run_filter, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_run_filter_ = llm_agent_team_run_filter;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.llm_agent_team_run_filter)
+}
+
+// string page_token = 3;
+inline void ListLlmAgentTeamRunsRequest::clear_page_token() {
+  _impl_.page_token_.ClearToEmpty();
+}
+inline const std::string& ListLlmAgentTeamRunsRequest::page_token() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsRequest.page_token)
+  return _internal_page_token();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ListLlmAgentTeamRunsRequest::set_page_token(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.page_token_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.ListLlmAgentTeamRunsRequest.page_token)
+}
+inline std::string* ListLlmAgentTeamRunsRequest::mutable_page_token() {
+  std::string* _s = _internal_mutable_page_token();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsRequest.page_token)
+  return _s;
+}
+inline const std::string& ListLlmAgentTeamRunsRequest::_internal_page_token() const {
+  return _impl_.page_token_.Get();
+}
+inline void ListLlmAgentTeamRunsRequest::_internal_set_page_token(const std::string& value) {
+  
+  _impl_.page_token_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsRequest::_internal_mutable_page_token() {
+  
+  return _impl_.page_token_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsRequest::release_page_token() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.ListLlmAgentTeamRunsRequest.page_token)
+  return _impl_.page_token_.Release();
+}
+inline void ListLlmAgentTeamRunsRequest::set_allocated_page_token(std::string* page_token) {
+  if (page_token != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.page_token_.SetAllocated(page_token, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.page_token_.IsDefault()) {
+    _impl_.page_token_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.page_token)
+}
+
+// .google.protobuf.FieldMask field_mask = 4;
+inline bool ListLlmAgentTeamRunsRequest::_internal_has_field_mask() const {
+  return this != internal_default_instance() && _impl_.field_mask_ != nullptr;
+}
+inline bool ListLlmAgentTeamRunsRequest::has_field_mask() const {
+  return _internal_has_field_mask();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::FieldMask& ListLlmAgentTeamRunsRequest::_internal_field_mask() const {
+  const ::PROTOBUF_NAMESPACE_ID::FieldMask* p = _impl_.field_mask_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::FieldMask&>(
+      ::PROTOBUF_NAMESPACE_ID::_FieldMask_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::FieldMask& ListLlmAgentTeamRunsRequest::field_mask() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsRequest.field_mask)
+  return _internal_field_mask();
+}
+inline void ListLlmAgentTeamRunsRequest::unsafe_arena_set_allocated_field_mask(
+    ::PROTOBUF_NAMESPACE_ID::FieldMask* field_mask) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.field_mask_);
+  }
+  _impl_.field_mask_ = field_mask;
+  if (field_mask) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.field_mask)
+}
+inline ::PROTOBUF_NAMESPACE_ID::FieldMask* ListLlmAgentTeamRunsRequest::release_field_mask() {
+  
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* temp = _impl_.field_mask_;
+  _impl_.field_mask_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::FieldMask* ListLlmAgentTeamRunsRequest::unsafe_arena_release_field_mask() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.ListLlmAgentTeamRunsRequest.field_mask)
+  
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* temp = _impl_.field_mask_;
+  _impl_.field_mask_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::FieldMask* ListLlmAgentTeamRunsRequest::_internal_mutable_field_mask() {
+  
+  if (_impl_.field_mask_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::FieldMask>(GetArenaForAllocation());
+    _impl_.field_mask_ = p;
+  }
+  return _impl_.field_mask_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::FieldMask* ListLlmAgentTeamRunsRequest::mutable_field_mask() {
+  ::PROTOBUF_NAMESPACE_ID::FieldMask* _msg = _internal_mutable_field_mask();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsRequest.field_mask)
+  return _msg;
+}
+inline void ListLlmAgentTeamRunsRequest::set_allocated_field_mask(::PROTOBUF_NAMESPACE_ID::FieldMask* field_mask) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.field_mask_);
+  }
+  if (field_mask) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(field_mask));
+    if (message_arena != submessage_arena) {
+      field_mask = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, field_mask, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.field_mask_ = field_mask;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsRequest.field_mask)
+}
+
+// -------------------------------------------------------------------
+
+// ListLlmAgentTeamRunsResponse
+
+// repeated .ondewo.nlu.LlmAgentTeamRun llm_agent_team_runs = 1;
+inline int ListLlmAgentTeamRunsResponse::_internal_llm_agent_team_runs_size() const {
+  return _impl_.llm_agent_team_runs_.size();
+}
+inline int ListLlmAgentTeamRunsResponse::llm_agent_team_runs_size() const {
+  return _internal_llm_agent_team_runs_size();
+}
+inline void ListLlmAgentTeamRunsResponse::clear_llm_agent_team_runs() {
+  _impl_.llm_agent_team_runs_.Clear();
+}
+inline ::ondewo::nlu::LlmAgentTeamRun* ListLlmAgentTeamRunsResponse::mutable_llm_agent_team_runs(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsResponse.llm_agent_team_runs)
+  return _impl_.llm_agent_team_runs_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentTeamRun >*
+ListLlmAgentTeamRunsResponse::mutable_llm_agent_team_runs() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.ListLlmAgentTeamRunsResponse.llm_agent_team_runs)
+  return &_impl_.llm_agent_team_runs_;
+}
+inline const ::ondewo::nlu::LlmAgentTeamRun& ListLlmAgentTeamRunsResponse::_internal_llm_agent_team_runs(int index) const {
+  return _impl_.llm_agent_team_runs_.Get(index);
+}
+inline const ::ondewo::nlu::LlmAgentTeamRun& ListLlmAgentTeamRunsResponse::llm_agent_team_runs(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsResponse.llm_agent_team_runs)
+  return _internal_llm_agent_team_runs(index);
+}
+inline ::ondewo::nlu::LlmAgentTeamRun* ListLlmAgentTeamRunsResponse::_internal_add_llm_agent_team_runs() {
+  return _impl_.llm_agent_team_runs_.Add();
+}
+inline ::ondewo::nlu::LlmAgentTeamRun* ListLlmAgentTeamRunsResponse::add_llm_agent_team_runs() {
+  ::ondewo::nlu::LlmAgentTeamRun* _add = _internal_add_llm_agent_team_runs();
+  // @@protoc_insertion_point(field_add:ondewo.nlu.ListLlmAgentTeamRunsResponse.llm_agent_team_runs)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::nlu::LlmAgentTeamRun >&
+ListLlmAgentTeamRunsResponse::llm_agent_team_runs() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.ListLlmAgentTeamRunsResponse.llm_agent_team_runs)
+  return _impl_.llm_agent_team_runs_;
+}
+
+// string next_page_token = 2;
+inline void ListLlmAgentTeamRunsResponse::clear_next_page_token() {
+  _impl_.next_page_token_.ClearToEmpty();
+}
+inline const std::string& ListLlmAgentTeamRunsResponse::next_page_token() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.ListLlmAgentTeamRunsResponse.next_page_token)
+  return _internal_next_page_token();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ListLlmAgentTeamRunsResponse::set_next_page_token(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.next_page_token_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.ListLlmAgentTeamRunsResponse.next_page_token)
+}
+inline std::string* ListLlmAgentTeamRunsResponse::mutable_next_page_token() {
+  std::string* _s = _internal_mutable_next_page_token();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.ListLlmAgentTeamRunsResponse.next_page_token)
+  return _s;
+}
+inline const std::string& ListLlmAgentTeamRunsResponse::_internal_next_page_token() const {
+  return _impl_.next_page_token_.Get();
+}
+inline void ListLlmAgentTeamRunsResponse::_internal_set_next_page_token(const std::string& value) {
+  
+  _impl_.next_page_token_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsResponse::_internal_mutable_next_page_token() {
+  
+  return _impl_.next_page_token_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ListLlmAgentTeamRunsResponse::release_next_page_token() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.ListLlmAgentTeamRunsResponse.next_page_token)
+  return _impl_.next_page_token_.Release();
+}
+inline void ListLlmAgentTeamRunsResponse::set_allocated_next_page_token(std::string* next_page_token) {
+  if (next_page_token != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.next_page_token_.SetAllocated(next_page_token, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.next_page_token_.IsDefault()) {
+    _impl_.next_page_token_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.ListLlmAgentTeamRunsResponse.next_page_token)
+}
+
+// -------------------------------------------------------------------
+
+// GetLlmAgentTeamConfigSnapshotRequest
+
+// string parent = 1;
+inline void GetLlmAgentTeamConfigSnapshotRequest::clear_parent() {
+  _impl_.parent_.ClearToEmpty();
+}
+inline const std::string& GetLlmAgentTeamConfigSnapshotRequest::parent() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.parent)
+  return _internal_parent();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void GetLlmAgentTeamConfigSnapshotRequest::set_parent(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.parent_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.parent)
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::mutable_parent() {
+  std::string* _s = _internal_mutable_parent();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.parent)
+  return _s;
+}
+inline const std::string& GetLlmAgentTeamConfigSnapshotRequest::_internal_parent() const {
+  return _impl_.parent_.Get();
+}
+inline void GetLlmAgentTeamConfigSnapshotRequest::_internal_set_parent(const std::string& value) {
+  
+  _impl_.parent_.Set(value, GetArenaForAllocation());
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::_internal_mutable_parent() {
+  
+  return _impl_.parent_.Mutable(GetArenaForAllocation());
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::release_parent() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.parent)
+  return _impl_.parent_.Release();
+}
+inline void GetLlmAgentTeamConfigSnapshotRequest::set_allocated_parent(std::string* parent) {
+  if (parent != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.parent_.SetAllocated(parent, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.parent_.IsDefault()) {
+    _impl_.parent_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.parent)
+}
+
+// string config_hash = 2;
+inline void GetLlmAgentTeamConfigSnapshotRequest::clear_config_hash() {
+  _impl_.config_hash_.ClearToEmpty();
+}
+inline const std::string& GetLlmAgentTeamConfigSnapshotRequest::config_hash() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.config_hash)
+  return _internal_config_hash();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void GetLlmAgentTeamConfigSnapshotRequest::set_config_hash(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.config_hash_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.config_hash)
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::mutable_config_hash() {
+  std::string* _s = _internal_mutable_config_hash();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.config_hash)
+  return _s;
+}
+inline const std::string& GetLlmAgentTeamConfigSnapshotRequest::_internal_config_hash() const {
+  return _impl_.config_hash_.Get();
+}
+inline void GetLlmAgentTeamConfigSnapshotRequest::_internal_set_config_hash(const std::string& value) {
+  
+  _impl_.config_hash_.Set(value, GetArenaForAllocation());
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::_internal_mutable_config_hash() {
+  
+  return _impl_.config_hash_.Mutable(GetArenaForAllocation());
+}
+inline std::string* GetLlmAgentTeamConfigSnapshotRequest::release_config_hash() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.config_hash)
+  return _impl_.config_hash_.Release();
+}
+inline void GetLlmAgentTeamConfigSnapshotRequest::set_allocated_config_hash(std::string* config_hash) {
+  if (config_hash != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.config_hash_.SetAllocated(config_hash, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.config_hash_.IsDefault()) {
+    _impl_.config_hash_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest.config_hash)
+}
+
+// -------------------------------------------------------------------
+
+// LlmAgentTeamConfigSnapshot
+
+// string llm_agent_team_config_snapshot_config_hash = 1;
+inline void LlmAgentTeamConfigSnapshot::clear_llm_agent_team_config_snapshot_config_hash() {
+  _impl_.llm_agent_team_config_snapshot_config_hash_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamConfigSnapshot::llm_agent_team_config_snapshot_config_hash() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_config_hash)
+  return _internal_llm_agent_team_config_snapshot_config_hash();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamConfigSnapshot::set_llm_agent_team_config_snapshot_config_hash(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_config_snapshot_config_hash_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_config_hash)
+}
+inline std::string* LlmAgentTeamConfigSnapshot::mutable_llm_agent_team_config_snapshot_config_hash() {
+  std::string* _s = _internal_mutable_llm_agent_team_config_snapshot_config_hash();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_config_hash)
+  return _s;
+}
+inline const std::string& LlmAgentTeamConfigSnapshot::_internal_llm_agent_team_config_snapshot_config_hash() const {
+  return _impl_.llm_agent_team_config_snapshot_config_hash_.Get();
+}
+inline void LlmAgentTeamConfigSnapshot::_internal_set_llm_agent_team_config_snapshot_config_hash(const std::string& value) {
+  
+  _impl_.llm_agent_team_config_snapshot_config_hash_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamConfigSnapshot::_internal_mutable_llm_agent_team_config_snapshot_config_hash() {
+  
+  return _impl_.llm_agent_team_config_snapshot_config_hash_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamConfigSnapshot::release_llm_agent_team_config_snapshot_config_hash() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_config_hash)
+  return _impl_.llm_agent_team_config_snapshot_config_hash_.Release();
+}
+inline void LlmAgentTeamConfigSnapshot::set_allocated_llm_agent_team_config_snapshot_config_hash(std::string* llm_agent_team_config_snapshot_config_hash) {
+  if (llm_agent_team_config_snapshot_config_hash != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_config_snapshot_config_hash_.SetAllocated(llm_agent_team_config_snapshot_config_hash, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_config_snapshot_config_hash_.IsDefault()) {
+    _impl_.llm_agent_team_config_snapshot_config_hash_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_config_hash)
+}
+
+// string llm_agent_team_config_snapshot_ccai_service_name = 2;
+inline void LlmAgentTeamConfigSnapshot::clear_llm_agent_team_config_snapshot_ccai_service_name() {
+  _impl_.llm_agent_team_config_snapshot_ccai_service_name_.ClearToEmpty();
+}
+inline const std::string& LlmAgentTeamConfigSnapshot::llm_agent_team_config_snapshot_ccai_service_name() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_name)
+  return _internal_llm_agent_team_config_snapshot_ccai_service_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void LlmAgentTeamConfigSnapshot::set_llm_agent_team_config_snapshot_ccai_service_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_name)
+}
+inline std::string* LlmAgentTeamConfigSnapshot::mutable_llm_agent_team_config_snapshot_ccai_service_name() {
+  std::string* _s = _internal_mutable_llm_agent_team_config_snapshot_ccai_service_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_name)
+  return _s;
+}
+inline const std::string& LlmAgentTeamConfigSnapshot::_internal_llm_agent_team_config_snapshot_ccai_service_name() const {
+  return _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Get();
+}
+inline void LlmAgentTeamConfigSnapshot::_internal_set_llm_agent_team_config_snapshot_ccai_service_name(const std::string& value) {
+  
+  _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamConfigSnapshot::_internal_mutable_llm_agent_team_config_snapshot_ccai_service_name() {
+  
+  return _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* LlmAgentTeamConfigSnapshot::release_llm_agent_team_config_snapshot_ccai_service_name() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_name)
+  return _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Release();
+}
+inline void LlmAgentTeamConfigSnapshot::set_allocated_llm_agent_team_config_snapshot_ccai_service_name(std::string* llm_agent_team_config_snapshot_ccai_service_name) {
+  if (llm_agent_team_config_snapshot_ccai_service_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_config_snapshot_ccai_service_name_.SetAllocated(llm_agent_team_config_snapshot_ccai_service_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.llm_agent_team_config_snapshot_ccai_service_name_.IsDefault()) {
+    _impl_.llm_agent_team_config_snapshot_ccai_service_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_name)
+}
+
+// .google.protobuf.Struct llm_agent_team_config_snapshot_ccai_service_config = 3;
+inline bool LlmAgentTeamConfigSnapshot::_internal_has_llm_agent_team_config_snapshot_ccai_service_config() const {
+  return this != internal_default_instance() && _impl_.llm_agent_team_config_snapshot_ccai_service_config_ != nullptr;
+}
+inline bool LlmAgentTeamConfigSnapshot::has_llm_agent_team_config_snapshot_ccai_service_config() const {
+  return _internal_has_llm_agent_team_config_snapshot_ccai_service_config();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Struct& LlmAgentTeamConfigSnapshot::_internal_llm_agent_team_config_snapshot_ccai_service_config() const {
+  const ::PROTOBUF_NAMESPACE_ID::Struct* p = _impl_.llm_agent_team_config_snapshot_ccai_service_config_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Struct&>(
+      ::PROTOBUF_NAMESPACE_ID::_Struct_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Struct& LlmAgentTeamConfigSnapshot::llm_agent_team_config_snapshot_ccai_service_config() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_config)
+  return _internal_llm_agent_team_config_snapshot_ccai_service_config();
+}
+inline void LlmAgentTeamConfigSnapshot::unsafe_arena_set_allocated_llm_agent_team_config_snapshot_ccai_service_config(
+    ::PROTOBUF_NAMESPACE_ID::Struct* llm_agent_team_config_snapshot_ccai_service_config) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.llm_agent_team_config_snapshot_ccai_service_config_);
+  }
+  _impl_.llm_agent_team_config_snapshot_ccai_service_config_ = llm_agent_team_config_snapshot_ccai_service_config;
+  if (llm_agent_team_config_snapshot_ccai_service_config) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_config)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Struct* LlmAgentTeamConfigSnapshot::release_llm_agent_team_config_snapshot_ccai_service_config() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Struct* temp = _impl_.llm_agent_team_config_snapshot_ccai_service_config_;
+  _impl_.llm_agent_team_config_snapshot_ccai_service_config_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Struct* LlmAgentTeamConfigSnapshot::unsafe_arena_release_llm_agent_team_config_snapshot_ccai_service_config() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_config)
+  
+  ::PROTOBUF_NAMESPACE_ID::Struct* temp = _impl_.llm_agent_team_config_snapshot_ccai_service_config_;
+  _impl_.llm_agent_team_config_snapshot_ccai_service_config_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Struct* LlmAgentTeamConfigSnapshot::_internal_mutable_llm_agent_team_config_snapshot_ccai_service_config() {
+  
+  if (_impl_.llm_agent_team_config_snapshot_ccai_service_config_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Struct>(GetArenaForAllocation());
+    _impl_.llm_agent_team_config_snapshot_ccai_service_config_ = p;
+  }
+  return _impl_.llm_agent_team_config_snapshot_ccai_service_config_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Struct* LlmAgentTeamConfigSnapshot::mutable_llm_agent_team_config_snapshot_ccai_service_config() {
+  ::PROTOBUF_NAMESPACE_ID::Struct* _msg = _internal_mutable_llm_agent_team_config_snapshot_ccai_service_config();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_config)
+  return _msg;
+}
+inline void LlmAgentTeamConfigSnapshot::set_allocated_llm_agent_team_config_snapshot_ccai_service_config(::PROTOBUF_NAMESPACE_ID::Struct* llm_agent_team_config_snapshot_ccai_service_config) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.llm_agent_team_config_snapshot_ccai_service_config_);
+  }
+  if (llm_agent_team_config_snapshot_ccai_service_config) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(llm_agent_team_config_snapshot_ccai_service_config));
+    if (message_arena != submessage_arena) {
+      llm_agent_team_config_snapshot_ccai_service_config = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, llm_agent_team_config_snapshot_ccai_service_config, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.llm_agent_team_config_snapshot_ccai_service_config_ = llm_agent_team_config_snapshot_ccai_service_config;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.llm_agent_team_config_snapshot_ccai_service_config)
+}
+
+// .google.protobuf.Timestamp created_at = 4;
+inline bool LlmAgentTeamConfigSnapshot::_internal_has_created_at() const {
+  return this != internal_default_instance() && _impl_.created_at_ != nullptr;
+}
+inline bool LlmAgentTeamConfigSnapshot::has_created_at() const {
+  return _internal_has_created_at();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamConfigSnapshot::_internal_created_at() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.created_at_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& LlmAgentTeamConfigSnapshot::created_at() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.LlmAgentTeamConfigSnapshot.created_at)
+  return _internal_created_at();
+}
+inline void LlmAgentTeamConfigSnapshot::unsafe_arena_set_allocated_created_at(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.created_at_);
+  }
+  _impl_.created_at_ = created_at;
+  if (created_at) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.created_at)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamConfigSnapshot::release_created_at() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.created_at_;
+  _impl_.created_at_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamConfigSnapshot::unsafe_arena_release_created_at() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.LlmAgentTeamConfigSnapshot.created_at)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.created_at_;
+  _impl_.created_at_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamConfigSnapshot::_internal_mutable_created_at() {
+  
+  if (_impl_.created_at_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.created_at_ = p;
+  }
+  return _impl_.created_at_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* LlmAgentTeamConfigSnapshot::mutable_created_at() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_created_at();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.LlmAgentTeamConfigSnapshot.created_at)
+  return _msg;
+}
+inline void LlmAgentTeamConfigSnapshot::set_allocated_created_at(::PROTOBUF_NAMESPACE_ID::Timestamp* created_at) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.created_at_);
+  }
+  if (created_at) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(created_at));
+    if (message_arena != submessage_arena) {
+      created_at = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, created_at, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.created_at_ = created_at;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.LlmAgentTeamConfigSnapshot.created_at)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -78126,6 +81515,11 @@ template <> struct is_proto_enum< ::ondewo::nlu::AudioFileResourceType> : ::std:
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::nlu::AudioFileResourceType>() {
   return ::ondewo::nlu::AudioFileResourceType_descriptor();
+}
+template <> struct is_proto_enum< ::ondewo::nlu::LlmAgentTeamRunStatus> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::nlu::LlmAgentTeamRunStatus>() {
+  return ::ondewo::nlu::LlmAgentTeamRunStatus_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE
